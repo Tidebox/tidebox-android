@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > About, open-source licenses -->
+    <string name="about_section">Informazioni</string>
+    <string name="about_source">Codice sorgente</string>
+    <string name="about_source_summary">Tidebox è software libero: puoi leggere il codice, modificarlo e condividerlo</string>
+    <string name="about_no_browser">Nessun browser con cui aprire la pagina</string>
+    <string name="licenses_title">Licenze open source</string>
+    <string name="licenses_summary">Le librerie, il carattere e le mappe con cui è fatta Tidebox</string>
+    <string name="licenses_libraries">Librerie</string>
+    <string name="licenses_other">Carattere, mappe e dati</string>
+</resources>

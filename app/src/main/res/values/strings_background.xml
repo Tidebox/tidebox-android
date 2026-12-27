@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Running with the screen off (core/BackgroundRun) -->
+    <string name="background_limited_title">Backup paused with the screen off</string>
+    <string name="background_limited_text">Android stopped Tidebox in the background. Allow unrestricted battery use so photos and uploads go on while the phone is locked.</string>
+    <string name="background_limited_action">Allow</string>
+    <string name="background_run_title">Work with the screen off</string>
+    <string name="background_run_on">Allowed: backups and uploads go on while the phone is locked</string>
+    <string name="background_run_off">Limited by Android: backups and uploads stop when the phone is locked. Tap to allow.</string>
+</resources>

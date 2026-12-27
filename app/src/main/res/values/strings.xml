@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Tidebox</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Back</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_close">Close</string>
+    <string name="action_done">Done</string>
+    <string name="action_create">Create</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_move">Move</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="action_open">Open</string>
+    <string name="action_download">Save to device</string>
+    <string name="action_upload">Upload</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_search">Search</string>
+    <string name="action_sort">Sort</string>
+    <string name="action_details">Details</string>
+    <string name="action_star">Add to starred</string>
+    <string name="action_unstar">Remove from starred</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_select_all">Select all</string>
+    <string name="action_new_folder">New folder</string>
+    <string name="action_choose_here">Choose this folder</string>
+    <string name="action_move_here">Move here</string>
+    <string name="action_copy_here">Copy here</string>
+    <string name="action_upload_here">Upload here</string>
+    <string name="action_copy_link">Copy link</string>
+    <string name="action_make_offline">Make available offline</string>
+    <string name="action_remove_offline">Remove from offline</string>
+    <string name="field_name">Name</string>
+    <string name="root_folder">My files</string>
+    <string name="picker_no_subfolders">No folders here</string>
+    <string name="copied_to_clipboard">Copied to the clipboard</string>
+
+    <!-- Navigation -->
+    <string name="nav_files">Files</string>
+    <string name="nav_recent">Recent</string>
+    <string name="nav_starred">Starred</string>
+    <string name="nav_offline">Offline</string>
+    <string name="nav_shares">Shared links</string>
+    <string name="nav_trash">Trash</string>
+    <string name="nav_uploads">Uploads</string>
+    <string name="nav_login_requests">Sign-in requests</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- States -->
+    <string name="error_title">Something went wrong</string>
+    <string name="error_offline_title">Cannot reach the server</string>
+    <string name="server_too_old_title">The server is too old</string>
+    <string name="server_too_old_text">Your Tidebox server does not offer this yet. Update the server to the latest version to use it from the app; pairing and quick sign-in work already.</string>
+    <string name="server_incompatible">This server speaks a different version of the Tidebox API. Update the app.</string>
+    <string name="already_paired">This phone is already paired. To pair it again, unpair it in Settings first.</string>
+    <string name="link_other_server">This link is for a server this phone is not paired with.</string>
+    <string name="revoked_title">This phone was removed</string>
+    <string name="revoked_text">The server no longer accepts this phone (it was removed in Settings &gt; Connections, or unpaired). Local copies and the upload queue will be deleted. Pair it again to keep using Tidebox.</string>
+    <string name="revoked_pair_again">Pair again</string>
+
+    <!-- Notification channels -->
+    <string name="channel_transfers">Uploads and downloads</string>
+    <string name="channel_backup">Camera backup</string>
+    <string name="channel_sync">Offline sync</string>
+    <string name="channel_alerts">Alerts</string>
+
+    <!-- Errors (keyed by the server's error code) -->
+    <string name="err_cancelled">Cancelled.</string>
+    <string name="err_unknown_host">Server not found. Check the address and that you are on the right network (LAN or Tailscale).</string>
+    <string name="err_connect">Cannot connect to the server. Is it on, and are you on its network?</string>
+    <string name="err_timeout">The server did not answer in time.</string>
+    <string name="err_ssl">Secure connection failed: the server certificate is not trusted by this phone.</string>
+    <string name="err_network">Network error. Check your connection.</string>
+    <string name="err_not_tidebox">This address answered with a web page (from %1$s), not with Tidebox. It may be behind a sign-in such as Cloudflare Access: use your server\'s direct address, for example its Tailscale one.</string>
+    <string name="err_generic">Unexpected error: %1$s</string>
+    <string name="err_server">The server had a problem (HTTP %1$d). Try again later.</string>
+    <string name="err_http">The server refused the request (HTTP %1$d).</string>
+    <string name="err_unauthenticated">The server does not recognise this phone. Pair it again.</string>
+    <string name="err_device_revoked">This phone was removed from the server. Pair it again.</string>
+    <string name="err_not_found">Not found: it may have been deleted or moved.</string>
+    <string name="err_login_request_other_account">This sign-in request belongs to another account.</string>
+    <string name="err_login_request_not_found">Sign-in request not found. Show a new code in the browser.</string>
+    <string name="err_quick_login_disabled">Quick sign-in is turned off on this server.</string>
+    <string name="err_device_limit">The account already has 20 devices. Remove one in Settings &gt; Connections, then scan the same code again.</string>
+    <string name="err_app_password_limit">The account already has 20 app passwords. Revoke one in Settings &gt; Connections, then scan the same code again.</string>
+    <string name="err_pairing_conflict">Pairing collided with another change. Show a new code and try again.</string>
+    <string name="err_login_request_approved">This sign-in request was already approved.</string>
+    <string name="err_login_request_denied">This sign-in request was denied.</string>
+    <string name="err_login_request_consumed">This sign-in request was already used.</string>
+    <string name="err_login_request_expired">The sign-in request expired. Show a new code in the browser.</string>
+    <string name="err_validation_failed">Some values are not valid.</string>
+    <string name="err_invalid_pairing_code">The pairing code is wrong, already used or expired. Show a new one in Settings &gt; Connections.</string>
+    <string name="err_match_number_required">Type the number shown in the browser.</string>
+    <string name="err_match_number_mismatch">Wrong number: the sign-in request was denied. Show a new code in the browser.</string>
+    <string name="err_too_many_requests">Too many requests. Wait a moment and try again.</string>
+    <string name="err_invalid_cursor">The list changed. Reload it.</string>
+    <string name="err_invalid_signature">The link expired or is no longer valid.</string>
+    <string name="err_trashed">It is in the trash. Restore it first.</string>
+    <string name="err_not_in_trash">Only items in the trash can be deleted for good.</string>
+    <string name="err_name_conflict">An item with this name already exists.</string>
+    <string name="err_type_conflict">A folder with this name already exists.</string>
+    <string name="err_path_conflict">A file is in the way of a folder with the same name.</string>
+    <string name="err_upload_protocol">Upload interrupted. It will resume.</string>
+    <string name="err_parent_missing">The destination folder was deleted or moved to the trash.</string>
+    <string name="err_blob_missing">The bytes of this version are missing on the server.</string>
+    <string name="err_cursor_expired">The change history was reset. A full sync is needed.</string>
+    <string name="err_upload_lost">The server lost the uploaded part. The upload starts again.</string>
+    <string name="err_precondition_failed">It was changed elsewhere in the meantime. Reload and try again.</string>
+    <string name="err_too_large">The file is larger than the server accepts.</string>
+    <string name="err_invalid_name">This name is not allowed.</string>
+    <string name="err_invalid_path">This folder path is not allowed.</string>
+    <string name="err_parent_invalid">The destination folder does not exist (any more).</string>
+    <string name="err_source_invalid">Some items are gone or in the trash.</string>
+    <string name="err_cycle">A folder cannot go inside itself.</string>
+    <string name="err_quota_exceeded">Storage quota exceeded. Empty the trash or delete something, then try again.</string>
+    <string name="err_checksum_mismatch">The file changed while it was uploading. It will be uploaded again.</string>
+    <string name="err_upload_folder_only">Upload links are only for folders.</string>
+    <string name="err_people_off">People is switched off on the server.</string>
+    <string name="err_group_changed">This burst changed meanwhile. Reload the list.</string>
+    <string name="err_locked">Busy: another request is writing this upload.</string>
+    <string name="err_too_many_uploads">Too many uploads open on the server. Finish or cancel some.</string>
+    <string name="err_write_failed">The server could not write the file. Try again later.</string>
+    <string name="err_store_busy">The server is in maintenance. Try again in a moment.</string>
+    <string name="err_storage_unavailable">The server\'s storage is not available right now.</string>
+    <string name="err_server_error">An unexpected error happened on the server. Try again later.</string>
+    <string name="err_disk_full">The server\'s disk is full.</string>
+    <string name="err_name_empty">The name is empty.</string>
+    <string name="err_name_reserved">It is a reserved name.</string>
+    <string name="err_name_separator">It must not contain / or \\.</string>
+    <string name="err_name_control">It contains control characters.</string>
+    <string name="err_name_too_long">It is too long.</string>
+    <string name="err_name_too_deep">Too many nested folders.</string>
+    <string name="err_name_encoding">It contains invalid characters.</string>
+</resources>

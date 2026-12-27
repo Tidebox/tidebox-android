@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The local network permission of Android 17 (core/LocalNetwork) -->
+    <string name="local_network_title">Your server is on this network</string>
+    <string name="local_network_text">From Android 17 an app must be allowed to reach the other devices on your network, and your Tidebox server is one of them. Android will ask about “nearby devices”: Tidebox uses this only to reach your server.</string>
+    <string name="local_network_continue">Continue</string>
+    <string name="local_network_not_now">Not now</string>
+    <string name="local_network_blocked">Local network blocked</string>
+    <string name="local_network_blocked_text">Android keeps Tidebox off this network, where your server is. Tap to allow it.</string>
+    <string name="err_local_network">Android keeps Tidebox off the local network, where your server is. Allow “Nearby devices” for Tidebox in the phone\'s settings.</string>
+</resources>

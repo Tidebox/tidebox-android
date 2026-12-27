@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Azioni comuni -->
+    <string name="action_back">Indietro</string>
+    <string name="action_retry">Riprova</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_ok">OK</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_done">Fatto</string>
+    <string name="action_create">Crea</string>
+    <string name="action_save">Salva</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_rename">Rinomina</string>
+    <string name="action_move">Sposta</string>
+    <string name="action_copy">Copia</string>
+    <string name="action_share">Condividi</string>
+    <string name="action_open">Apri</string>
+    <string name="action_download">Salva sul dispositivo</string>
+    <string name="action_upload">Carica</string>
+    <string name="action_refresh">Aggiorna</string>
+    <string name="action_search">Cerca</string>
+    <string name="action_sort">Ordina</string>
+    <string name="action_details">Dettagli</string>
+    <string name="action_star">Aggiungi ai preferiti</string>
+    <string name="action_unstar">Togli dai preferiti</string>
+    <string name="action_restore">Ripristina</string>
+    <string name="action_select_all">Seleziona tutto</string>
+    <string name="action_new_folder">Nuova cartella</string>
+    <string name="action_choose_here">Scegli questa cartella</string>
+    <string name="action_move_here">Sposta qui</string>
+    <string name="action_copy_here">Copia qui</string>
+    <string name="action_upload_here">Carica qui</string>
+    <string name="action_copy_link">Copia link</string>
+    <string name="action_make_offline">Rendi disponibile offline</string>
+    <string name="action_remove_offline">Togli da offline</string>
+    <string name="field_name">Nome</string>
+    <string name="root_folder">I miei file</string>
+    <string name="picker_no_subfolders">Nessuna cartella qui</string>
+    <string name="copied_to_clipboard">Copiato negli appunti</string>
+
+    <!-- Navigazione -->
+    <string name="nav_files">File</string>
+    <string name="nav_recent">Recenti</string>
+    <string name="nav_starred">Preferiti</string>
+    <string name="nav_offline">Offline</string>
+    <string name="nav_shares">Link condivisi</string>
+    <string name="nav_trash">Cestino</string>
+    <string name="nav_uploads">Caricamenti</string>
+    <string name="nav_login_requests">Richieste di accesso</string>
+    <string name="nav_settings">Impostazioni</string>
+
+    <!-- Stati -->
+    <string name="error_title">Qualcosa è andato storto</string>
+    <string name="error_offline_title">Server non raggiungibile</string>
+    <string name="server_too_old_title">Il server è troppo vecchio</string>
+    <string name="server_too_old_text">Il tuo server Tidebox non offre ancora questa funzione. Aggiorna il server all\'ultima versione per usarla dall\'app; l\'abbinamento e l\'accesso rapido funzionano già.</string>
+    <string name="server_incompatible">Questo server usa un\'altra versione dell\'API di Tidebox. Aggiorna l\'app.</string>
+    <string name="already_paired">Questo telefono è già abbinato. Per abbinarlo di nuovo, prima scollegalo dalle Impostazioni.</string>
+    <string name="link_other_server">Questo link è di un server a cui il telefono non è abbinato.</string>
+    <string name="revoked_title">Questo telefono è stato rimosso</string>
+    <string name="revoked_text">Il server non accetta più questo telefono (è stato rimosso da Impostazioni &gt; Connessioni, o scollegato). Le copie locali e la coda dei caricamenti saranno eliminate. Abbinalo di nuovo per continuare a usare Tidebox.</string>
+    <string name="revoked_pair_again">Abbina di nuovo</string>
+
+    <!-- Canali di notifica -->
+    <string name="channel_transfers">Caricamenti e download</string>
+    <string name="channel_backup">Backup della fotocamera</string>
+    <string name="channel_sync">Sincronizzazione offline</string>
+    <string name="channel_alerts">Avvisi</string>
+
+    <!-- Errori (per codice d'errore del server) -->
+    <string name="err_cancelled">Annullato.</string>
+    <string name="err_unknown_host">Server non trovato. Controlla l\'indirizzo e di essere sulla rete giusta (LAN o Tailscale).</string>
+    <string name="err_connect">Impossibile connettersi al server. È acceso e sei sulla sua rete?</string>
+    <string name="err_timeout">Il server non ha risposto in tempo.</string>
+    <string name="err_ssl">Connessione sicura non riuscita: questo telefono non si fida del certificato del server.</string>
+    <string name="err_network">Errore di rete. Controlla la connessione.</string>
+    <string name="err_not_tidebox">Questo indirizzo ha risposto con una pagina web (da %1$s), non con Tidebox. Forse è protetto da un accesso come Cloudflare Access: usa l\'indirizzo diretto del tuo server, ad esempio quello Tailscale.</string>
+    <string name="err_generic">Errore imprevisto: %1$s</string>
+    <string name="err_server">Il server ha avuto un problema (HTTP %1$d). Riprova più tardi.</string>
+    <string name="err_http">Il server ha rifiutato la richiesta (HTTP %1$d).</string>
+    <string name="err_unauthenticated">Il server non riconosce questo telefono. Abbinalo di nuovo.</string>
+    <string name="err_device_revoked">Questo telefono è stato rimosso dal server. Abbinalo di nuovo.</string>
+    <string name="err_not_found">Non trovato: forse è stato eliminato o spostato.</string>
+    <string name="err_login_request_other_account">Questa richiesta di accesso appartiene a un altro account.</string>
+    <string name="err_login_request_not_found">Richiesta di accesso non trovata. Mostra un nuovo codice nel browser.</string>
+    <string name="err_quick_login_disabled">L\'accesso rapido è disattivato su questo server.</string>
+    <string name="err_device_limit">L\'account ha già 20 dispositivi. Rimuovine uno da Impostazioni &gt; Connessioni, poi scansiona di nuovo lo stesso codice.</string>
+    <string name="err_app_password_limit">L\'account ha già 20 password per app. Revocane una da Impostazioni &gt; Connessioni, poi scansiona di nuovo lo stesso codice.</string>
+    <string name="err_pairing_conflict">L\'abbinamento si è scontrato con un\'altra modifica. Mostra un nuovo codice e riprova.</string>
+    <string name="err_login_request_approved">Questa richiesta di accesso è già stata approvata.</string>
+    <string name="err_login_request_denied">Questa richiesta di accesso è stata rifiutata.</string>
+    <string name="err_login_request_consumed">Questa richiesta di accesso è già stata usata.</string>
+    <string name="err_login_request_expired">La richiesta di accesso è scaduta. Mostra un nuovo codice nel browser.</string>
+    <string name="err_validation_failed">Alcuni valori non sono validi.</string>
+    <string name="err_invalid_pairing_code">Il codice di abbinamento è errato, già usato o scaduto. Mostrane uno nuovo da Impostazioni &gt; Connessioni.</string>
+    <string name="err_match_number_required">Digita il numero mostrato nel browser.</string>
+    <string name="err_match_number_mismatch">Numero errato: la richiesta di accesso è stata rifiutata. Mostra un nuovo codice nel browser.</string>
+    <string name="err_too_many_requests">Troppe richieste. Attendi un momento e riprova.</string>
+    <string name="err_invalid_cursor">L\'elenco è cambiato. Ricaricalo.</string>
+    <string name="err_invalid_signature">Il link è scaduto o non è più valido.</string>
+    <string name="err_trashed">È nel cestino. Ripristinalo prima.</string>
+    <string name="err_not_in_trash">Solo gli elementi nel cestino possono essere eliminati definitivamente.</string>
+    <string name="err_name_conflict">Esiste già un elemento con questo nome.</string>
+    <string name="err_type_conflict">Esiste già una cartella con questo nome.</string>
+    <string name="err_path_conflict">Un file ha lo stesso nome di una cartella del percorso.</string>
+    <string name="err_upload_protocol">Caricamento interrotto. Riprenderà.</string>
+    <string name="err_parent_missing">La cartella di destinazione è stata eliminata o messa nel cestino.</string>
+    <string name="err_blob_missing">I dati di questa versione mancano sul server.</string>
+    <string name="err_cursor_expired">Lo storico delle modifiche è stato azzerato. Serve una sincronizzazione completa.</string>
+    <string name="err_upload_lost">Il server ha perso la parte caricata. Il caricamento ricomincia.</string>
+    <string name="err_precondition_failed">È stato modificato altrove nel frattempo. Ricarica e riprova.</string>
+    <string name="err_too_large">Il file è più grande di quanto il server accetti.</string>
+    <string name="err_invalid_name">Questo nome non è consentito.</string>
+    <string name="err_invalid_path">Questo percorso non è consentito.</string>
+    <string name="err_parent_invalid">La cartella di destinazione non esiste (più).</string>
+    <string name="err_source_invalid">Alcuni elementi non esistono più o sono nel cestino.</string>
+    <string name="err_cycle">Una cartella non può andare dentro sé stessa.</string>
+    <string name="err_quota_exceeded">Spazio disponibile esaurito. Svuota il cestino o elimina qualcosa, poi riprova.</string>
+    <string name="err_checksum_mismatch">Il file è cambiato durante il caricamento. Sarà caricato di nuovo.</string>
+    <string name="err_upload_folder_only">I link di caricamento sono solo per le cartelle.</string>
+    <string name="err_people_off">Persone è spento sul server.</string>
+    <string name="err_group_changed">La raffica è cambiata nel frattempo. Ricarica l\'elenco.</string>
+    <string name="err_locked">Occupato: un\'altra richiesta sta scrivendo questo caricamento.</string>
+    <string name="err_too_many_uploads">Troppi caricamenti aperti sul server. Completane o annullane alcuni.</string>
+    <string name="err_write_failed">Il server non è riuscito a scrivere il file. Riprova più tardi.</string>
+    <string name="err_store_busy">Il server è in manutenzione. Riprova tra poco.</string>
+    <string name="err_storage_unavailable">Lo spazio di archiviazione del server non è disponibile al momento.</string>
+    <string name="err_server_error">Si è verificato un errore imprevisto sul server. Riprova più tardi.</string>
+    <string name="err_disk_full">Il disco del server è pieno.</string>
+    <string name="err_name_empty">Il nome è vuoto.</string>
+    <string name="err_name_reserved">È un nome riservato.</string>
+    <string name="err_name_separator">Non deve contenere / o \\.</string>
+    <string name="err_name_control">Contiene caratteri di controllo.</string>
+    <string name="err_name_too_long">È troppo lungo.</string>
+    <string name="err_name_too_deep">Troppe cartelle annidate.</string>
+    <string name="err_name_encoding">Contiene caratteri non validi.</string>
+</resources>

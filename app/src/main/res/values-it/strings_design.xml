@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Barra in basso e "Altro" -->
+    <string name="nav_photos">Foto</string>
+    <string name="nav_shared_tab">Condivisi</string>
+    <string name="nav_more">Altro</string>
+    <string name="more_storage_used">%1$s usati su %2$s</string>
+    <string name="more_library">Libreria</string>
+    <string name="more_activity">Attività</string>
+    <string name="more_offline_hint">File tenuti su questo telefono</string>
+    <string name="more_login_hint">Approva un accesso dal browser</string>
+
+    <!-- Foto -->
+    <string name="photos_today">Oggi</string>
+    <string name="photos_yesterday">Ieri</string>
+    <string name="photos_undated">Senza data</string>
+    <string name="photos_select_day">Seleziona tutto il giorno</string>
+    <string name="photos_fast_scroll">Trascina per scorrere la cronologia</string>
+    <string name="photos_view_timeline">Cronologia</string>
+    <string name="photos_view_map">Mappa</string>
+    <string name="photos_view_places">Luoghi</string>
+    <string name="photos_view_auto">Album automatici</string>
+    <string name="photos_view_albums">Album</string>
+    <string name="photos_filter">Mostra</string>
+    <string name="photos_kind_all">Tutto</string>
+    <string name="photos_kind_photo">Foto</string>
+    <string name="photos_kind_video">Video</string>
+    <string name="photos_kind_screenshot">Screenshot</string>
+    <string name="photos_kind_selfie">Selfie</string>
+    <string name="photos_kind_panorama">Panorami</string>
+    <string name="photos_kind_raw">RAW</string>
+    <string name="photos_empty">Ancora nessuna foto</string>
+    <string name="photos_empty_hint">Le foto e i video caricati compaiono qui, ordinati per giorno di scatto.</string>
+    <string name="photos_empty_action">Fai il backup della fotocamera</string>
+    <plurals name="photos_count">
+        <item quantity="one">%d elemento</item>
+        <item quantity="other">%d elementi</item>
+    </plurals>
+    <plurals name="photos_undated_count">
+        <item quantity="one">%d foto senza data di scatto non è nella cronologia</item>
+        <item quantity="other">%d foto senza data di scatto non sono nella cronologia</item>
+    </plurals>
+    <string name="places_empty">Ancora nessun luogo</string>
+    <string name="places_empty_hint">Le foto con la posizione GPS compaiono qui, raggruppate per paese e città.</string>
+    <string name="places_source">Nomi dei luoghi: GeoNames (CC BY 4.0)</string>
+    <string name="auto_empty">Ancora nessun album automatico</string>
+    <string name="auto_empty_hint">Il server crea ricordi, viaggi ed eventi man mano che legge le tue foto.</string>
+    <string name="auto_section_memories">Ricordi</string>
+    <string name="auto_section_trips">Viaggi</string>
+    <string name="auto_section_events">Eventi</string>
+    <string name="auto_section_places">Luoghi</string>
+    <string name="auto_section_years">Anni</string>
+    <string name="auto_section_kinds">Tipi</string>
+    <string name="auto_section_cameras">Fotocamere</string>
+    <string name="albums_empty">Ancora nessun album</string>
+    <string name="albums_empty_hint">Gli album creati dal web compaiono qui, pronti da sfogliare.</string>
+    <string name="album_empty">Questo album è vuoto</string>
+    <string name="map_empty">Nessuna foto con la posizione</string>
+    <string name="map_empty_hint">Le foto scattate con la posizione attiva compaiono qui sulla mappa.</string>
+    <plurals name="map_cluster_title">
+        <item quantity="one">%d foto qui</item>
+        <item quantity="other">%d foto qui</item>
+    </plurals>
+
+    <!-- Persone e pulizia raffiche (server rev 3) -->
+    <string name="photos_view_people">Persone</string>
+    <string name="people_unnamed">Senza nome</string>
+    <string name="people_off_title">Persone è spento</string>
+    <string name="people_off_hint">Accendi Persone in Impostazioni &gt; Intelligenza sul web: il server raggrupperà i volti delle tue foto.</string>
+    <string name="people_empty">Ancora nessuna persona</string>
+    <string name="people_empty_hint">I volti compaiono qui man mano che il server analizza le foto.</string>
+    <string name="people_hidden_toggle">Persone nascoste (%1$d)</string>
+    <string name="person_tab_photos">Foto</string>
+    <string name="person_tab_faces">Volti</string>
+    <string name="person_rename">Nome</string>
+    <string name="person_rename_title">Chi è?</string>
+    <string name="person_name_label">Nome</string>
+    <string name="person_remove_name">Togli il nome</string>
+    <string name="person_merge">Unisci con…</string>
+    <string name="person_merge_title">Unisci con</string>
+    <string name="person_merge_text">%1$s e %2$s diventano una persona sola.</string>
+    <string name="person_merge_confirm">Unisci</string>
+    <string name="person_merged">Unite</string>
+    <string name="person_hide">Nascondi questa persona</string>
+    <string name="person_unhide">Mostra di nuovo questa persona</string>
+    <string name="person_hidden_done">Persona nascosta</string>
+    <string name="person_more">Altro</string>
+    <string name="faces_move">Sposta a…</string>
+    <plurals name="faces_move_title">
+        <item quantity="one">Sposta %d volto a</item>
+        <item quantity="other">Sposta %d volti a</item>
+    </plurals>
+    <string name="faces_new_person">Nuova persona</string>
+    <string name="faces_cover">Usa come copertina</string>
+    <string name="faces_cover_done">Copertina cambiata</string>
+    <plurals name="faces_moved">
+        <item quantity="one">%d volto spostato</item>
+        <item quantity="other">%d volti spostati</item>
+    </plurals>
+    <string name="faces_empty">Nessun volto</string>
+    <string name="faces_hint">Seleziona i volti che non sono questa persona e spostali.</string>
+    <string name="bursts_action">Sistema le raffiche</string>
+    <plurals name="bursts_card">
+        <item quantity="one">%d raffica da sistemare</item>
+        <item quantity="other">%d raffiche da sistemare</item>
+    </plurals>
+    <string name="bursts_card_text">Tieni lo scatto migliore, cestina gli altri.</string>
+    <string name="bursts_card_review">Rivedi</string>
+    <string name="bursts_title">Raffica %1$d di %2$d</string>
+    <string name="bursts_title_short">Raffiche</string>
+    <string name="bursts_best">Migliore</string>
+    <plurals name="bursts_shots">
+        <item quantity="one">%d scatto</item>
+        <item quantity="other">%d scatti</item>
+    </plurals>
+    <string name="bursts_hint">Tocca uno scatto per tenerlo o lasciarlo.</string>
+    <string name="bursts_keep_all">Tienile tutte</string>
+    <plurals name="bursts_trash">
+        <item quantity="one">Cestina %d</item>
+        <item quantity="other">Cestina %d</item>
+    </plurals>
+    <string name="bursts_keep_one">Tieni almeno uno scatto.</string>
+    <string name="bursts_done_title">Tutto in ordine</string>
+    <string name="bursts_done_text">Nessuna raffica da sistemare.</string>
+    <string name="bursts_kept">Tenuta così com\'è</string>
+    <string name="bursts_shared_title">Cestinare scatti condivisi?</string>
+    <string name="bursts_shared_text">Alcuni scatti sono raggiungibili da un link pubblico: il link smetterà di funzionare.</string>
+    <string name="bursts_skip">Salta</string>
+    <string name="bursts_shared_badge">Condivisa con un link</string>
+    <string name="bursts_kept_because">Tenuta: %1$s</string>
+    <string name="burst_reason_shared">condivisa con un link</string>
+    <string name="burst_reason_starred">ha la stella</string>
+    <string name="burst_reason_resolution">risoluzione più alta</string>
+    <string name="burst_reason_original">è l\'originale</string>
+    <string name="burst_reason_sharpest">la più nitida</string>
+    <string name="burst_reason_exposure">esposta meglio</string>
+    <string name="burst_reason_best_quality">qualità migliore</string>
+    <string name="burst_reason_camera">ha i dati della fotocamera</string>
+    <string name="burst_reason_location">ha la posizione</string>
+    <string name="burst_reason_quality">meno compressa</string>
+    <string name="burst_reason_oldest">la prima scattata</string>
+    <string name="burst_note_blurry">Sfocata</string>
+    <string name="burst_note_less_sharp">Meno nitida</string>
+    <string name="burst_note_dark">Troppo scura</string>
+    <string name="burst_note_bright">Troppo chiara</string>
+    <string name="burst_note_lower_resolution">Risoluzione più bassa</string>
+    <string name="burst_note_recompressed">Ricompressa</string>
+    <string name="burst_note_messaging">Da un\'app di messaggi</string>
+    <string name="burst_note_copy_name">Nome da copia</string>
+    <string name="burst_note_no_location">Senza posizione</string>
+
+    <!-- File -->
+    <plurals name="browser_item_count">
+        <item quantity="one">%d elemento</item>
+        <item quantity="other">%d elementi</item>
+    </plurals>
+    <string name="browser_item_count_more">%d+ elementi</string>
+    <plurals name="browser_section_folders">
+        <item quantity="one">%d cartella</item>
+        <item quantity="other">%d cartelle</item>
+    </plurals>
+    <plurals name="browser_section_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d file</item>
+    </plurals>
+    <string name="browser_empty_folder_hint">Carica file da questo telefono o crea una cartella con il pulsante +.</string>
+    <string name="empty_browse_files">Sfoglia i tuoi file</string>
+    <string name="empty_recent_hint">I file caricati o modificati compaiono qui, dal più recente.</string>
+    <string name="empty_starred_hint">Aggiungi un file o una cartella ai preferiti dal suo menu per ritrovarlo qui con un tocco.</string>
+    <string name="empty_trash_hint">I file eliminati restano qui per un po\', così puoi ripristinarli.</string>
+    <string name="empty_shares_hint">Crea un link pubblico dal menu di un file: chi lo riceve può vederlo o scaricarlo senza account.</string>
+
+    <!-- Visualizzatore -->
+    <string name="viewer_info">Informazioni</string>
+    <string name="viewer_play">Riproduci</string>
+    <string name="viewer_flash">Flash</string>
+    <string name="viewer_camera">Fotocamera</string>
+    <string name="viewer_megapixels">%1$s MP</string>
+    <string name="viewer_details_versions">Dettagli e versioni</string>
+    <string name="viewer_no_metadata">Fotocamera, esposizione e luogo compaiono per le foto aperte dalla sezione Foto.</string>
+    <string name="player_play">Riproduci</string>
+    <string name="player_pause">Pausa</string>
+    <string name="player_back_10">Indietro di 10 secondi</string>
+    <string name="player_forward_10">Avanti di 10 secondi</string>
+
+    <!-- Impostazioni -->
+    <string name="settings_section_phone">Preferenze</string>
+    <string name="empty_offline_hint">Scegli “Rendi disponibile offline” nel menu di un file o di una cartella: resta su questo telefono, sempre aggiornato.</string>
+    <string name="empty_uploads_hint">I caricamenti da questo telefono, le condivisioni e il backup della fotocamera compaiono qui mentre sono in corso.</string>
+</resources>

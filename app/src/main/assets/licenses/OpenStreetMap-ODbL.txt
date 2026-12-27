@@ -1,0 +1,5 @@
+© OpenStreetMap contributors
+
+The map of the photos shows map images of OpenStreetMap, downloaded while you look at the map. The map data is available under the Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+
+About the copyright and how to credit OpenStreetMap: https://www.openstreetmap.org/copyright

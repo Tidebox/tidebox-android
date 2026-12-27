@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Running with the screen off (core/BackgroundRun) -->
+    <string name="background_limited_title">Backup in pausa a schermo spento</string>
+    <string name="background_limited_text">Android ha fermato Tidebox in background. Consenti l\'uso della batteria senza restrizioni, così foto e caricamenti vanno avanti a telefono bloccato.</string>
+    <string name="background_limited_action">Consenti</string>
+    <string name="background_run_title">Lavoro a schermo spento</string>
+    <string name="background_run_on">Consentito: backup e caricamenti vanno avanti a telefono bloccato</string>
+    <string name="background_run_off">Limitato da Android: backup e caricamenti si fermano a telefono bloccato. Tocca per consentire.</string>
+</resources>

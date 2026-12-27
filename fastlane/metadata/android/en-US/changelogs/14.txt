@@ -1,0 +1,5 @@
+Tidebox for Android is now free software, under the AGPL 3.0. Code and licenses are in Settings > About.
+
+The app has a new id, so Android sees it as another app. If you have 1.6 or earlier: let its uploads finish, install this one, pair the phone again and uninstall the old one. The backup recognises the photos already on the server.
+
+On Android 17 the app asks for permission to reach a server on the same Wi-Fi. Without it, Android blocks the connection.

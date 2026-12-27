@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tidebox notification icon (white silhouette, tinted by the system).
+     Same shapes as resources/brand/icon.svg of the server (512 units, scaled here). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.06875"
+        android:scaleY="0.06875"
+        android:translateX="-5.6"
+        android:translateY="-5.6">
+        <!-- the crossbar of the T: one wave of the tide -->
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="56"
+            android:strokeLineCap="round"
+            android:pathData="M112,174C160,134 208,134 256,174C304,214 352,214 400,174" />
+        <!-- the stem of the T -->
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="56"
+            android:strokeLineCap="round"
+            android:pathData="M256,174V380" />
+        <!-- the moon that moves the tides -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M338,364a30,30 0 1,0 60,0a30,30 0 1,0 -60,0" />
+    </group>
+</vector>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- People sharing (people_sharing) and the disabled account state. -->
+<resources>
+    <string name="nav_shared_with_me">Shared with me</string>
+    <string name="nav_shared_with_me_tab">Shared</string>
+    <string name="nav_links_tab">Links</string>
+    <string name="shared_by">Shared by %1$s</string>
+    <string name="shared_permission_view">Can view</string>
+    <string name="shared_permission_edit">Can edit</string>
+    <string name="shared_empty">Nothing shared with you yet</string>
+    <string name="shared_empty_hint">When someone on this server shares a file or folder with you, it shows up here.</string>
+    <string name="shared_trash_title">Delete from the shared folder?</string>
+    <plurals name="shared_trash_text">
+        <item quantity="one">This item goes to the trash of its owner, %2$s: only the owner can restore it.</item>
+        <item quantity="other">These %1$d items go to the trash of their owner, %2$s: only the owner can restore them.</item>
+    </plurals>
+    <string name="shared_trash_text_owners">These items go to the trash of their owners: only the owners can restore them.</string>
+    <string name="err_permission_denied">Not allowed: this item is shared with you with fewer permissions. The list was refreshed.</string>
+    <string name="err_shared_reserve_full">The owner\'s space for uploads from other people is full right now. Try again later.</string>
+    <string name="account_disabled_title">Account disabled</string>
+    <string name="account_disabled_text">Your account is disabled. Ask the server\'s administrator.</string>
+    <string name="account_disabled_hint">Nothing was deleted from this phone. Backups and syncing are paused and start again by themselves as soon as the account works again.</string>
+    <string name="account_disabled_still">The account is still disabled.</string>
+</resources>

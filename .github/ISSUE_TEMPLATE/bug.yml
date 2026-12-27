@@ -1,0 +1,58 @@
+name: Something does not work
+description: The app crashes, shows an error or does the wrong thing.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everyone can read this. Please leave out server addresses, pairing codes and names, also from the screenshots.
+        English or Italian, as you like.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what you expected and what you saw instead. The exact words of the error help a lot.
+      placeholder: |
+        1. I open Photos
+        2. I tap ...
+        3. The app says ...
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Version of the app
+      description: At the bottom of More > Settings. If you cannot pair, in Android's settings, on the page of the app.
+      placeholder: 1.7.0
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where the app comes from
+      options:
+        - The releases on GitHub
+        - An app store (F-Droid, Obtainium...)
+        - An update offered by my server
+        - I built it myself
+        - I do not know
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: Version of the server
+      description: On the web, in Settings > About.
+      placeholder: 0.6.0
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Pixel 8, Android 17
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Screenshots, how the phone reaches the server (same Wi-Fi, VPN, public address), when it started.

@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bottom bar and "More" -->
+    <string name="nav_photos">Photos</string>
+    <string name="nav_shared_tab">Shared</string>
+    <string name="nav_more">More</string>
+    <string name="more_storage_used">%1$s of %2$s used</string>
+    <string name="more_library">Library</string>
+    <string name="more_activity">Activity</string>
+    <string name="more_offline_hint">Files kept on this phone</string>
+    <string name="more_login_hint">Approve a sign-in from the browser</string>
+
+    <!-- Photos -->
+    <string name="photos_today">Today</string>
+    <string name="photos_yesterday">Yesterday</string>
+    <string name="photos_undated">No date</string>
+    <string name="photos_select_day">Select the whole day</string>
+    <string name="photos_fast_scroll">Drag to scroll through the timeline</string>
+    <string name="photos_view_timeline">Timeline</string>
+    <string name="photos_view_map">Map</string>
+    <string name="photos_view_places">Places</string>
+    <string name="photos_view_auto">Automatic albums</string>
+    <string name="photos_view_albums">Albums</string>
+    <string name="photos_filter">Show</string>
+    <string name="photos_kind_all">Everything</string>
+    <string name="photos_kind_photo">Photos</string>
+    <string name="photos_kind_video">Videos</string>
+    <string name="photos_kind_screenshot">Screenshots</string>
+    <string name="photos_kind_selfie">Selfies</string>
+    <string name="photos_kind_panorama">Panoramas</string>
+    <string name="photos_kind_raw">RAW</string>
+    <string name="photos_empty">No photos yet</string>
+    <string name="photos_empty_hint">Photos and videos you upload show up here, sorted by the day they were taken.</string>
+    <string name="photos_empty_action">Back up the camera</string>
+    <plurals name="photos_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <plurals name="photos_undated_count">
+        <item quantity="one">%d photo without a capture date is not in the timeline</item>
+        <item quantity="other">%d photos without a capture date are not in the timeline</item>
+    </plurals>
+    <string name="places_empty">No places yet</string>
+    <string name="places_empty_hint">Photos with a GPS position show up here, grouped by country and city.</string>
+    <string name="places_source">Place names: GeoNames (CC BY 4.0)</string>
+    <string name="auto_empty">No automatic albums yet</string>
+    <string name="auto_empty_hint">The server puts together memories, trips and events as it reads your photos.</string>
+    <string name="auto_section_memories">Memories</string>
+    <string name="auto_section_trips">Trips</string>
+    <string name="auto_section_events">Events</string>
+    <string name="auto_section_places">Places</string>
+    <string name="auto_section_years">Years</string>
+    <string name="auto_section_kinds">Kinds</string>
+    <string name="auto_section_cameras">Cameras</string>
+    <string name="albums_empty">No albums yet</string>
+    <string name="albums_empty_hint">Albums you create on the web show up here, ready to browse.</string>
+    <string name="album_empty">This album is empty</string>
+    <string name="map_empty">No photos with a location</string>
+    <string name="map_empty_hint">Photos taken with location on appear here on the map.</string>
+    <plurals name="map_cluster_title">
+        <item quantity="one">%d photo here</item>
+        <item quantity="other">%d photos here</item>
+    </plurals>
+
+    <!-- People and burst cleanup (server rev 3) -->
+    <string name="photos_view_people">People</string>
+    <string name="people_unnamed">Unnamed</string>
+    <string name="people_off_title">People is off</string>
+    <string name="people_off_hint">Switch on People in Settings &gt; Intelligence on the web: the server then groups the faces in your photos.</string>
+    <string name="people_empty">No people yet</string>
+    <string name="people_empty_hint">Faces show up here as the server analyses your photos.</string>
+    <string name="people_hidden_toggle">Hidden people (%1$d)</string>
+    <string name="person_tab_photos">Photos</string>
+    <string name="person_tab_faces">Faces</string>
+    <string name="person_rename">Name</string>
+    <string name="person_rename_title">Who is this?</string>
+    <string name="person_name_label">Name</string>
+    <string name="person_remove_name">Remove the name</string>
+    <string name="person_merge">Merge with…</string>
+    <string name="person_merge_title">Merge with</string>
+    <string name="person_merge_text">%1$s and %2$s become one person.</string>
+    <string name="person_merge_confirm">Merge</string>
+    <string name="person_merged">Merged</string>
+    <string name="person_hide">Hide this person</string>
+    <string name="person_unhide">Show this person again</string>
+    <string name="person_hidden_done">Person hidden</string>
+    <string name="person_more">More</string>
+    <string name="faces_move">Move to…</string>
+    <plurals name="faces_move_title">
+        <item quantity="one">Move %d face to</item>
+        <item quantity="other">Move %d faces to</item>
+    </plurals>
+    <string name="faces_new_person">New person</string>
+    <string name="faces_cover">Use as cover</string>
+    <string name="faces_cover_done">Cover changed</string>
+    <plurals name="faces_moved">
+        <item quantity="one">%d face moved</item>
+        <item quantity="other">%d faces moved</item>
+    </plurals>
+    <string name="faces_empty">No faces</string>
+    <string name="faces_hint">Select the faces that are not this person and move them.</string>
+    <string name="bursts_action">Clean up bursts</string>
+    <plurals name="bursts_card">
+        <item quantity="one">%d burst to review</item>
+        <item quantity="other">%d bursts to review</item>
+    </plurals>
+    <string name="bursts_card_text">Keep the best shot, trash the rest.</string>
+    <string name="bursts_card_review">Review</string>
+    <string name="bursts_title">Burst %1$d of %2$d</string>
+    <string name="bursts_title_short">Bursts</string>
+    <string name="bursts_best">Best</string>
+    <plurals name="bursts_shots">
+        <item quantity="one">%d shot</item>
+        <item quantity="other">%d shots</item>
+    </plurals>
+    <string name="bursts_hint">Tap a shot to keep it or let it go.</string>
+    <string name="bursts_keep_all">Keep all</string>
+    <plurals name="bursts_trash">
+        <item quantity="one">Trash %d</item>
+        <item quantity="other">Trash %d</item>
+    </plurals>
+    <string name="bursts_keep_one">Keep at least one shot.</string>
+    <string name="bursts_done_title">All tidy</string>
+    <string name="bursts_done_text">No bursts left to review.</string>
+    <string name="bursts_kept">Kept as it is</string>
+    <string name="bursts_shared_title">Trash shared shots?</string>
+    <string name="bursts_shared_text">Some of these shots can be reached through a public link: the link stops working.</string>
+    <string name="bursts_skip">Skip</string>
+    <string name="bursts_shared_badge">Shared with a link</string>
+    <string name="bursts_kept_because">Kept: %1$s</string>
+    <string name="burst_reason_shared">shared with a link</string>
+    <string name="burst_reason_starred">starred</string>
+    <string name="burst_reason_resolution">higher resolution</string>
+    <string name="burst_reason_original">the original</string>
+    <string name="burst_reason_sharpest">sharpest shot</string>
+    <string name="burst_reason_exposure">best exposed</string>
+    <string name="burst_reason_best_quality">best quality</string>
+    <string name="burst_reason_camera">has camera details</string>
+    <string name="burst_reason_location">has a location</string>
+    <string name="burst_reason_quality">less compressed</string>
+    <string name="burst_reason_oldest">first shot</string>
+    <string name="burst_note_blurry">Blurry</string>
+    <string name="burst_note_less_sharp">Less sharp</string>
+    <string name="burst_note_dark">Too dark</string>
+    <string name="burst_note_bright">Too bright</string>
+    <string name="burst_note_lower_resolution">Lower resolution</string>
+    <string name="burst_note_recompressed">Recompressed</string>
+    <string name="burst_note_messaging">From a messaging app</string>
+    <string name="burst_note_copy_name">Named as a copy</string>
+    <string name="burst_note_no_location">No location</string>
+
+    <!-- Files -->
+    <plurals name="browser_item_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <string name="browser_item_count_more">%d+ items</string>
+    <plurals name="browser_section_folders">
+        <item quantity="one">%d folder</item>
+        <item quantity="other">%d folders</item>
+    </plurals>
+    <plurals name="browser_section_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <string name="browser_empty_folder_hint">Upload files from this phone or create a folder with the + button.</string>
+    <string name="empty_browse_files">Browse your files</string>
+    <string name="empty_recent_hint">Files you upload or change show up here, newest first.</string>
+    <string name="empty_starred_hint">Star a file or folder from its menu to find it here in one tap.</string>
+    <string name="empty_trash_hint">Deleted files wait here for a while, so you can restore them.</string>
+    <string name="empty_shares_hint">Create a public link from a file\'s menu: whoever gets it can view or download without an account.</string>
+
+    <!-- Viewer -->
+    <string name="viewer_info">Info</string>
+    <string name="viewer_play">Play</string>
+    <string name="viewer_flash">Flash</string>
+    <string name="viewer_camera">Camera</string>
+    <string name="viewer_megapixels">%1$s MP</string>
+    <string name="viewer_details_versions">Details and versions</string>
+    <string name="viewer_no_metadata">Camera, exposure and place show up for photos opened from the Photos section.</string>
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_back_10">Back 10 seconds</string>
+    <string name="player_forward_10">Forward 10 seconds</string>
+
+    <!-- Settings -->
+    <string name="settings_section_phone">Preferences</string>
+    <string name="settings_version_card" translatable="false">Tidebox %1$s</string>
+    <string name="settings_build" translatable="false">Build %1$d</string>
+    <string name="empty_offline_hint">Choose “Make available offline” in the menu of a file or folder: it stays on this phone and in sync.</string>
+    <string name="empty_uploads_hint">Uploads from this phone, shares and the camera backup are listed here while they run.</string>
+</resources>

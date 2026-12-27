@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > About, open-source licenses -->
+    <string name="about_section">About</string>
+    <string name="about_source">Source code</string>
+    <string name="about_source_summary">Tidebox is free software: read the code, change it, share it</string>
+    <string name="about_no_browser">No browser to open the page with</string>
+    <string name="licenses_title">Open-source licenses</string>
+    <string name="licenses_summary">The libraries, the font and the maps Tidebox is made with</string>
+    <string name="licenses_libraries">Libraries</string>
+    <string name="licenses_other">Font, maps and data</string>
+</resources>

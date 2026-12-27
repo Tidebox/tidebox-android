@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Visualizzatori -->
+    <string name="viewer_downloading">Download di %1$s…</string>
+    <string name="viewer_image_error">Impossibile mostrare questa immagine.</string>
+    <string name="viewer_no_app">Nessuna app su questo telefono può aprire questo file.</string>
+    <string name="viewer_no_saf">Questo telefono non ha un\'app per scegliere dove salvare i file.</string>
+    <string name="viewer_open_with">Apri con…</string>
+    <string name="viewer_page_of">Pagina %1$d di %2$d</string>
+    <string name="viewer_pdf_unreadable">Questo PDF non può essere mostrato qui (forse è protetto da password). Aprilo con un\'altra app.</string>
+    <string name="viewer_play_error">Impossibile riprodurre questo file.</string>
+    <string name="viewer_play_error_format">Questo telefono non riesce a riprodurre questo formato.</string>
+    <string name="viewer_play_error_network">Impossibile caricare il file. Controlla la connessione.</string>
+    <string name="viewer_play_error_http">Impossibile riprodurre questo file: il server ha risposto HTTP %1$d.</string>
+    <string name="viewer_saved">%1$s salvato.</string>
+    <string name="viewer_save_failed">Impossibile salvare %1$s.</string>
+    <string name="viewer_saving">Salvataggio di %1$s…</string>
+
+    <!-- Caricamenti -->
+    <string name="upload_change_destination">Cambia</string>
+    <string name="upload_clear_finished">Rimuovi completati</string>
+    <string name="upload_conflict_title">Nome già in uso</string>
+    <string name="upload_conflict_text">Nella destinazione esiste già un file chiamato %1$s. Cosa vuoi fare?</string>
+    <string name="upload_destination">Destinazione</string>
+    <string name="upload_empty">Nessun caricamento</string>
+    <string name="upload_folder_empty">La cartella non contiene file.</string>
+    <string name="upload_notification_preparing">Preparazione dei caricamenti…</string>
+    <string name="upload_notification_title">Caricamento di %1$s</string>
+    <string name="upload_open_folder">Apri cartella</string>
+    <string name="upload_policy_keep_both">Mantieni entrambi</string>
+    <string name="upload_policy_replace">Sostituisci</string>
+    <string name="upload_policy_skip">Salta</string>
+    <string name="upload_server_unsupported">Questo server non può ancora ricevere caricamenti dall\'app. Aggiorna il server; la coda resta in attesa.</string>
+    <string name="upload_share_nothing">Niente da caricare</string>
+    <string name="upload_share_title">Carica su Tidebox</string>
+    <string name="upload_some_unreadable">%1$d elementi non erano leggibili e sono stati esclusi.</string>
+    <string name="upload_source_gone">Il file su questo telefono non è più leggibile (eliminato o accesso revocato).</string>
+    <string name="upload_state_cancelled">Annullato</string>
+    <string name="upload_state_done">Caricato</string>
+    <string name="upload_state_failed">Non riuscito</string>
+    <string name="upload_state_queued">In attesa</string>
+    <string name="upload_state_renamed">Caricato con un nuovo nome</string>
+    <string name="upload_state_replaced">Ha sostituito il file esistente</string>
+    <string name="upload_state_running">Caricamento in corso</string>
+    <string name="upload_state_skipped">Saltato: il nome era già in uso</string>
+    <string name="upload_state_unchanged">Già aggiornato</string>
+    <string name="upload_state_waiting_retry">Nuovo tentativo in arrivo: %1$s</string>
+    <string name="upload_summary_mixed">%1$d caricati, %2$d non riusciti</string>
+    <string name="upload_summary_title">Caricamenti completati</string>
+    <plurals name="upload_queued">
+        <item quantity="one">%1$d file in coda per il caricamento</item>
+        <item quantity="many">%1$d file in coda per il caricamento</item>
+        <item quantity="other">%1$d file in coda per il caricamento</item>
+    </plurals>
+    <plurals name="upload_share_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="many">%1$d file</item>
+        <item quantity="other">%1$d file</item>
+    </plurals>
+    <plurals name="upload_summary_done">
+        <item quantity="one">%1$d file caricato</item>
+        <item quantity="many">%1$d file caricati</item>
+        <item quantity="other">%1$d file caricati</item>
+    </plurals>
+
+    <!-- Documents provider -->
+    <string name="provider_copy_queued">La copia è grande e prosegue sul server; comparirà al termine.</string>
+
+    <!-- Posizione delle foto caricate -->
+    <string name="media_location_title">Posizione delle foto</string>
+    <string name="media_location_rationale">Android nasconde il luogo in cui sono state scattate foto e video alle app senza il permesso di accesso alla posizione dei contenuti multimediali. Per caricarli con la posizione, Tidebox lo chiede ora; Android lo concede insieme all\'accesso a foto e video. Se rifiuti, i file vengono caricati comunque, senza posizione. Puoi disattivare questa richiesta in Impostazioni &gt; Caricamenti.</string>
+    <string name="media_location_continue">Continua</string>
+    <string name="media_location_not_now">Non ora</string>
+    <string name="media_location_missing_notice">Le foto e i video caricati non avranno la posizione: il permesso non è stato concesso.</string>
+</resources>

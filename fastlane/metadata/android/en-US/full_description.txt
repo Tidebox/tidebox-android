@@ -1,0 +1,44 @@
+Tidebox keeps your files and photos on a computer you own. This is its Android app.
+
+You need a Tidebox server of your own, or an account on the server of somebody you know: without one the app has nothing to show. The server is free software and runs on a computer that stays on. The guide to install it is at https://tidebox.dev.
+
+To connect the phone, open Tidebox in the browser of your computer, go to Settings > Connections > Devices and choose "Pair a phone". Scan the QR code with the app, or type the address and the code. The phone must be able to reach the server: on the same network, through a VPN or at a public address.
+
+Files
+- Folders as a list or a grid, search with filters, recent and starred files, trash.
+- Earlier versions of a file, which you can restore.
+- Public links, with a password and an expiry date if you want them. A link to a folder can also let other people upload files into it.
+- Folders and files that other people on your server share with you.
+- Files and folders you choose stay on the phone and are kept up to date.
+- Images, videos, audio and PDFs open in the app. Everything else opens in the app you prefer.
+
+Photos
+- A timeline by day and month, albums, places and a map.
+- People, if face recognition is switched on in the server.
+- Burst cleanup: the app suggests the shot to keep, and you decide which ones go to the trash.
+
+Camera backup and uploads
+- The backup is off until you turn it on. You choose the albums and the folder on the server, and you can limit it to Wi-Fi or to when the phone is charging.
+- The backup does not upload again photos that are already on the server.
+- Uploads continue after a lost connection or a restart of the phone.
+- Files are uploaded exactly as they are. If you allow it, photos keep the place where they were taken.
+
+With the rest of the phone
+- Share from any app to upload to Tidebox.
+- Tidebox appears in the system's file picker, so other apps can open files from the server and save them there.
+- Sign in to Tidebox in a browser by approving the request on the phone.
+- Lock the app with your fingerprint, your face or the phone's PIN.
+
+Permissions
+- Photos and videos: for the camera backup, and to keep the place in the photos you upload.
+- Camera: to scan QR codes.
+- Nearby devices, from Android 17: asked only when the server is on the same Wi-Fi as the phone.
+- Notifications and battery use without restrictions: to show the progress, and to go on with the screen off. You can refuse both.
+
+The app talks to your server. The one exception is the map: when you open it, or the details of a photo that has a location, the app downloads map images of that area from OpenStreetMap. There are no ads and no trackers.
+
+Some parts appear only if your server offers them, so keep the server up to date. This version of the app has no updater of its own: updates come from the app you installed it with.
+
+Android 10 or later, in English and Italian. Developed in Italy.
+
+Tidebox is free software, under the GNU Affero General Public License, version 3 or later. Source code and issues: https://github.com/tidebox/tidebox-android

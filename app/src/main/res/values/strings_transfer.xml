@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Viewers -->
+    <string name="viewer_downloading">Downloading %1$s…</string>
+    <string name="viewer_image_error">Cannot show this image.</string>
+    <string name="viewer_no_app">No app on this phone can open this file.</string>
+    <string name="viewer_no_saf">This phone has no app to choose where to save files.</string>
+    <string name="viewer_open_with">Open with…</string>
+    <string name="viewer_page_of">Page %1$d of %2$d</string>
+    <string name="viewer_pdf_unreadable">This PDF cannot be shown here (it may be protected by a password). Open it with another app.</string>
+    <string name="viewer_play_error">This file cannot be played.</string>
+    <string name="viewer_play_error_format">This phone cannot play this format.</string>
+    <string name="viewer_play_error_network">The file could not be loaded. Check the connection.</string>
+    <string name="viewer_play_error_http">Cannot play this file: the server answered HTTP %1$d.</string>
+    <string name="viewer_saved">%1$s saved.</string>
+    <string name="viewer_save_failed">Could not save %1$s.</string>
+    <string name="viewer_saving">Saving %1$s…</string>
+
+    <!-- Uploads -->
+    <string name="upload_change_destination">Change</string>
+    <string name="upload_clear_finished">Clear finished</string>
+    <string name="upload_conflict_title">Name already taken</string>
+    <string name="upload_conflict_text">A file named %1$s already exists in the destination. What should happen?</string>
+    <string name="upload_destination">Destination</string>
+    <string name="upload_empty">No uploads</string>
+    <string name="upload_folder_empty">The folder has no files.</string>
+    <string name="upload_notification_preparing">Preparing uploads…</string>
+    <string name="upload_notification_title">Uploading %1$s</string>
+    <string name="upload_open_folder">Open folder</string>
+    <string name="upload_policy_keep_both">Keep both</string>
+    <string name="upload_policy_replace">Replace</string>
+    <string name="upload_policy_skip">Skip</string>
+    <string name="upload_server_unsupported">This server cannot receive uploads from the app yet. Update the server; the queue waits.</string>
+    <string name="upload_share_nothing">Nothing to upload</string>
+    <string name="upload_share_title">Upload to Tidebox</string>
+    <string name="upload_some_unreadable">%1$d items could not be read and were left out.</string>
+    <string name="upload_source_gone">The file on this phone can no longer be read (deleted or access revoked).</string>
+    <string name="upload_state_cancelled">Cancelled</string>
+    <string name="upload_state_done">Uploaded</string>
+    <string name="upload_state_failed">Failed</string>
+    <string name="upload_state_queued">Waiting</string>
+    <string name="upload_state_renamed">Uploaded with a new name</string>
+    <string name="upload_state_replaced">Replaced the existing file</string>
+    <string name="upload_state_running">Uploading</string>
+    <string name="upload_state_skipped">Skipped: the name was taken</string>
+    <string name="upload_state_unchanged">Already up to date</string>
+    <string name="upload_state_waiting_retry">Will retry: %1$s</string>
+    <string name="upload_summary_mixed">%1$d uploaded, %2$d failed</string>
+    <string name="upload_summary_title">Uploads finished</string>
+    <plurals name="upload_queued">
+        <item quantity="one">%1$d file queued for upload</item>
+        <item quantity="other">%1$d files queued for upload</item>
+    </plurals>
+    <plurals name="upload_share_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+    <plurals name="upload_summary_done">
+        <item quantity="one">%1$d file uploaded</item>
+        <item quantity="other">%1$d files uploaded</item>
+    </plurals>
+
+    <!-- Documents provider -->
+    <string name="provider_copy_queued">The copy is large and continues on the server; it will appear when it is done.</string>
+
+    <!-- Location of uploaded photos -->
+    <string name="media_location_title">Location of photos</string>
+    <string name="media_location_rationale">Android hides where photos and videos were taken from apps without the permission to access the location of media. To upload them with their location, Tidebox asks for it now; Android grants it together with access to photos and videos. If you refuse, the files are uploaded anyway, without location. You can turn this off in Settings &gt; Uploads.</string>
+    <string name="media_location_continue">Continue</string>
+    <string name="media_location_not_now">Not now</string>
+    <string name="media_location_missing_notice">Uploaded photos and videos will not keep their location: the permission was not granted.</string>
+</resources>

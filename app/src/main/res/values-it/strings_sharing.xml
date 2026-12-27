@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Condivisione con persone (people_sharing) e account disattivato. -->
+<resources>
+    <string name="nav_shared_with_me">Condivisi con me</string>
+    <string name="nav_shared_with_me_tab">Condivisi</string>
+    <string name="nav_links_tab">Link</string>
+    <string name="shared_by">Condiviso da %1$s</string>
+    <string name="shared_permission_view">Può visualizzare</string>
+    <string name="shared_permission_edit">Può modificare</string>
+    <string name="shared_empty">Nessun elemento condiviso con te</string>
+    <string name="shared_empty_hint">Quando qualcuno su questo server condivide un file o una cartella con te, lo trovi qui.</string>
+    <string name="shared_trash_title">Eliminare dalla cartella condivisa?</string>
+    <plurals name="shared_trash_text">
+        <item quantity="one">L\'elemento finisce nel cestino del proprietario, %2$s: solo il proprietario può ripristinarlo.</item>
+        <item quantity="many">I %1$d elementi finiscono nel cestino del proprietario, %2$s: solo il proprietario può ripristinarli.</item>
+        <item quantity="other">I %1$d elementi finiscono nel cestino del proprietario, %2$s: solo il proprietario può ripristinarli.</item>
+    </plurals>
+    <string name="shared_trash_text_owners">Questi elementi finiscono nel cestino dei rispettivi proprietari: solo loro possono ripristinarli.</string>
+    <string name="err_permission_denied">Non consentito: questo elemento è condiviso con te con permessi minori. L\'elenco è stato aggiornato.</string>
+    <string name="err_shared_reserve_full">Lo spazio del proprietario per i caricamenti di altre persone è pieno in questo momento. Riprova più tardi.</string>
+    <string name="account_disabled_title">Account disattivato</string>
+    <string name="account_disabled_text">Il tuo account è disattivato. Chiedi all\'amministratore del server.</string>
+    <string name="account_disabled_hint">Da questo telefono non è stato eliminato nulla. Backup e sincronizzazione sono in pausa e ripartono da soli appena l\'account torna attivo.</string>
+    <string name="account_disabled_still">L\'account è ancora disattivato.</string>
+</resources>

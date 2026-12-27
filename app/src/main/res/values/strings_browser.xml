@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Browser -->
+    <string name="browser_add">Add</string>
+    <string name="browser_more_actions">More actions</string>
+    <string name="browser_clear_selection">Clear selection</string>
+    <string name="browser_load_more">Load more</string>
+    <string name="browser_view_list">List view</string>
+    <string name="browser_view_grid">Grid view</string>
+    <string name="browser_upload_files">Upload files</string>
+    <string name="browser_upload_folder">Upload a folder</string>
+    <string name="browser_empty_folder">This folder is empty</string>
+    <string name="browser_empty_recent">No recent files</string>
+    <string name="browser_empty_starred">Nothing starred yet</string>
+    <string name="browser_folder_created">Folder \"%1$s\" created</string>
+    <string name="browser_share_link">Share link</string>
+    <string name="browser_starred_done">Added to starred</string>
+    <string name="browser_unstarred_done">Removed from starred</string>
+    <string name="browser_undo">Undo</string>
+    <string name="browser_offline_added">Will be kept available offline</string>
+    <string name="browser_offline_removed">Removed from offline</string>
+    <string name="browser_move_to">Move to</string>
+    <string name="browser_copy_to">Copy to</string>
+    <string name="browser_copy_queued">The copy into %1$s is large: the server is doing it in the background.</string>
+    <string name="browser_copy_job_done">Background copy into %1$s finished</string>
+    <string name="browser_copy_job_failed">The background copy failed</string>
+    <string name="browser_sort_name">Name</string>
+    <string name="browser_sort_newest">Newest first</string>
+    <string name="browser_sort_oldest">Oldest first</string>
+    <string name="browser_sort_largest">Largest first</string>
+    <plurals name="browser_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="browser_trashed">
+        <item quantity="one">%1$d item moved to the trash</item>
+        <item quantity="other">%1$d items moved to the trash</item>
+    </plurals>
+    <plurals name="browser_moved">
+        <item quantity="one">%1$d item moved to %2$s</item>
+        <item quantity="other">%1$d items moved to %2$s</item>
+    </plurals>
+    <plurals name="browser_copied">
+        <item quantity="one">%1$d item copied to %2$s</item>
+        <item quantity="other">%1$d items copied to %2$s</item>
+    </plurals>
+    <plurals name="browser_renamed_count">
+        <item quantity="one">%1$d renamed to keep both</item>
+        <item quantity="other">%1$d renamed to keep both</item>
+    </plurals>
+    <plurals name="browser_skipped_count">
+        <item quantity="one">%1$d skipped</item>
+        <item quantity="other">%1$d skipped</item>
+    </plurals>
+
+    <!-- Conflicts -->
+    <plurals name="browser_conflict_title">
+        <item quantity="one">%1$d name already in use</item>
+        <item quantity="other">%1$d names already in use</item>
+    </plurals>
+    <string name="browser_conflict_text_move">The destination already has items with these names. What should happen to the items you are moving?</string>
+    <string name="browser_conflict_text_copy">The destination already has items with these names. What should happen to the copies?</string>
+    <string name="browser_conflict_apply_all">Same choice for all</string>
+    <string name="browser_conflict_all_hint">Replace applies only to a file over a file, merge only to a folder over a folder; otherwise both are kept.</string>
+    <string name="browser_conflict_keep_both">Keep both</string>
+    <string name="browser_conflict_replace">Replace</string>
+    <string name="browser_conflict_merge">Merge</string>
+    <string name="browser_conflict_skip">Skip</string>
+    <string name="browser_conflict_this">This one: %1$s</string>
+    <string name="browser_conflict_existing">Already there: %1$s</string>
+    <string name="browser_conflict_files_in_merge">Files with the same name inside merged folders</string>
+
+    <!-- Search -->
+    <string name="browser_search_hint">Search files</string>
+    <string name="browser_clear_search">Clear</string>
+    <string name="browser_search_start">Search your files</string>
+    <string name="browser_search_start_text">Type a name or pick a filter.</string>
+    <string name="browser_search_none">Nothing found</string>
+    <string name="browser_filter_type">Type</string>
+    <string name="browser_filter_date">Modified</string>
+    <string name="browser_filter_size">Size</string>
+    <string name="browser_filter_any">Any</string>
+    <string name="browser_type_folder">Folder</string>
+    <string name="browser_type_folders">Folders</string>
+    <string name="browser_type_image">Images</string>
+    <string name="browser_type_video">Videos</string>
+    <string name="browser_type_audio">Audio</string>
+    <string name="browser_type_pdf">PDF</string>
+    <string name="browser_type_document">Documents</string>
+    <string name="browser_type_archive">Archives</string>
+    <string name="browser_type_text">Text</string>
+    <string name="browser_date_today">Today</string>
+    <string name="browser_date_week">Last 7 days</string>
+    <string name="browser_date_month">Last 30 days</string>
+    <string name="browser_date_year">Last year</string>
+    <string name="browser_size_small">Small (under 1 MB)</string>
+    <string name="browser_size_medium">Medium (1–100 MB)</string>
+    <string name="browser_size_large">Large (100 MB–1 GB)</string>
+    <string name="browser_size_huge">Huge (over 1 GB)</string>
+
+    <!-- Trash -->
+    <string name="browser_trash_empty">The trash is empty</string>
+    <string name="browser_trashed_from">Deleted %1$s · from %2$s</string>
+    <string name="browser_delete_forever">Delete forever</string>
+    <string name="browser_delete_forever_text">They are deleted with their versions and links. This cannot be undone.</string>
+    <string name="browser_empty_trash">Empty trash</string>
+    <string name="browser_empty_trash_title">Empty the trash?</string>
+    <string name="browser_empty_trash_text">Everything in the trash is deleted for good. This cannot be undone.</string>
+    <string name="browser_restored_one">\"%1$s\" restored to %2$s</string>
+    <plurals name="browser_restored_many">
+        <item quantity="one">%1$d item restored</item>
+        <item quantity="other">%1$d items restored</item>
+    </plurals>
+    <plurals name="browser_deleted_forever">
+        <item quantity="one">%1$d item deleted forever</item>
+        <item quantity="other">%1$d items deleted forever</item>
+    </plurals>
+    <plurals name="browser_delete_forever_title">
+        <item quantity="one">Delete %1$d item forever?</item>
+        <item quantity="other">Delete %1$d items forever?</item>
+    </plurals>
+    <plurals name="browser_trash_retention">
+        <item quantity="one">Items in the trash are deleted for good after %1$d day.</item>
+        <item quantity="other">Items in the trash are deleted for good after %1$d days.</item>
+    </plurals>
+
+    <!-- Details -->
+    <string name="details_type">Type</string>
+    <string name="details_size">Size</string>
+    <string name="details_location">Location</string>
+    <string name="details_modified">Modified</string>
+    <string name="details_created">Uploaded</string>
+    <string name="details_taken">Taken</string>
+    <string name="details_trashed">Moved to the trash</string>
+    <string name="details_offline_yes">Available offline on this phone</string>
+    <string name="details_versions">Earlier versions</string>
+    <string name="details_versions_error">Cannot load the versions.</string>
+    <string name="details_no_versions">No earlier versions.</string>
+    <string name="details_versions_truncated">Only the newest 200 versions are listed.</string>
+    <string name="details_version_n">Version %1$d</string>
+    <string name="details_restore_version">Restore this version</string>
+    <string name="details_restore_title">Restore version %1$d?</string>
+    <string name="details_restore_text">It becomes the current content; what the file holds now is kept as the newest earlier version.</string>
+    <string name="details_restored">Version %1$d restored</string>
+    <plurals name="details_versions_keep">
+        <item quantity="one">The server keeps %1$d earlier version per file.</item>
+        <item quantity="other">The server keeps %1$d earlier versions per file.</item>
+    </plurals>
+    <plurals name="details_links_count">
+        <item quantity="one">%1$d link</item>
+        <item quantity="other">%1$d links</item>
+    </plurals>
+
+    <!-- Links -->
+    <string name="details_new_link">New link</string>
+    <string name="details_edit_link">Edit link</string>
+    <string name="details_no_links">No links yet</string>
+    <string name="details_no_links_hint">Create one to share this with anybody.</string>
+    <string name="details_links_trashed_title">In the trash</string>
+    <string name="details_links_trashed">This item is in the trash: its links do not open until it is restored.</string>
+    <string name="details_no_links_at_all">You have not shared anything with a link yet</string>
+    <string name="details_links_counts">%1$d active of %2$d</string>
+    <string name="details_link_permission">Visitors can</string>
+    <string name="details_perm_view">View</string>
+    <string name="details_perm_download">Download</string>
+    <string name="details_perm_upload">Upload</string>
+    <string name="details_perm_view_hint">They see it, without a download button.</string>
+    <string name="details_perm_download_hint">They see it and can download it.</string>
+    <string name="details_perm_upload_hint">They can add files to this folder but never see its content.</string>
+    <string name="details_link_password_optional">Password (optional)</string>
+    <string name="details_link_new_password">New password (leave empty to keep it)</string>
+    <string name="details_link_password_length">From 4 to 255 characters</string>
+    <string name="details_link_remove_password">Remove the password</string>
+    <string name="details_link_expiry">Expiry</string>
+    <string name="details_link_expires_on">Until the end of %1$s</string>
+    <string name="details_link_never">Never</string>
+    <string name="details_link_no_expiry">Never expires</string>
+    <string name="details_link_expires">Expires %1$s</string>
+    <string name="details_link_expired">Expired</string>
+    <string name="details_link_password">Password</string>
+    <string name="details_link_trashed">Item in the trash</string>
+    <string name="details_link_created">Link created and copied</string>
+    <string name="details_link_updated">Link updated</string>
+    <string name="details_link_revoked">Link revoked</string>
+    <string name="details_revoke">Revoke</string>
+    <string name="details_revoke_title">Revoke this link?</string>
+    <string name="details_revoke_text">It stops working at once for everybody who has it.</string>
+    <plurals name="details_link_visits">
+        <item quantity="one">%1$d visit</item>
+        <item quantity="other">%1$d visits</item>
+    </plurals>
+    <plurals name="details_link_uploads">
+        <item quantity="one">%1$d file received</item>
+        <item quantity="other">%1$d files received</item>
+    </plurals>
+</resources>

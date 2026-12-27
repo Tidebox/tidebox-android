@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tidebox launcher icon, foreground: a "T" whose crossbar is a wave, and the moon.
+     Kept inside the 66dp safe zone of the 108dp adaptive icon.
+     Same shapes as resources/brand/icon.svg of the server (512 units, scaled here). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.15"
+        android:scaleY="0.15"
+        android:translateX="15.6"
+        android:translateY="15.6">
+        <!-- the crossbar of the T: one wave of the tide -->
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="56"
+            android:strokeLineCap="round"
+            android:pathData="M112,174C160,134 208,134 256,174C304,214 352,214 400,174" />
+        <!-- the stem of the T -->
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="56"
+            android:strokeLineCap="round"
+            android:pathData="M256,174V380" />
+        <!-- the moon that moves the tides -->
+        <path
+            android:fillColor="#FFF9BA6E"
+            android:pathData="M338,364a30,30 0 1,0 60,0a30,30 0 1,0 -60,0" />
+    </group>
+</vector>

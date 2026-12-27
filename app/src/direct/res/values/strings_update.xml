@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Over-the-air updates -->
+    <string name="channel_updates">App updates</string>
+    <string name="update_checked_at">Last checked %1$s</string>
+    <string name="update_check_now">Check now</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_result_never">Not checked yet</string>
+    <string name="update_result_current">Tidebox is up to date</string>
+    <string name="update_result_nothing">The server has no app version yet</string>
+    <string name="update_result_available">Version %1$s is available</string>
+    <string name="update_result_needs_android">Version %1$s needs a newer Android version</string>
+    <string name="update_result_unsupported">This server does not offer app updates</string>
+    <string name="update_result_error">The check failed: %1$s</string>
+    <string name="update_available_title">Update available: %1$s</string>
+    <string name="update_size">Download size: %1$s</string>
+    <string name="update_notes_title">What is new in %1$s</string>
+    <string name="update_auto_wifi">Download updates automatically on Wi-Fi</string>
+    <string name="update_auto_wifi_summary">Downloads a new version in the background on Wi-Fi and installs it while you are not using the app.</string>
+    <string name="update_last_install_error">Last installation attempt</string>
+    <string name="update_action_update">Update</string>
+    <string name="update_action_install">Install</string>
+    <string name="update_action_retry">Retry</string>
+    <string name="update_action_allow">Allow</string>
+    <string name="update_banner_later">Later</string>
+    <string name="update_downloading">Downloading the update: %1$s of %2$s</string>
+    <string name="update_verifying">Checking the update…</string>
+    <string name="update_installing">Installing the update…</string>
+    <string name="update_awaiting_confirmation">Confirm the installation in the window Android shows</string>
+    <string name="update_needs_permission">To update, allow Tidebox to install apps</string>
+    <string name="update_failed_banner">Update failed: %1$s</string>
+    <string name="update_permission_title">Allow installing updates</string>
+    <string name="update_permission_text">Android asks you once to allow Tidebox to install apps (“Install unknown apps”). After that the updates install by themselves.</string>
+    <string name="update_ready_title">Update %1$s ready</string>
+    <string name="update_ready_text">Tap to install it.</string>
+    <string name="update_confirm_title">Confirm the update to %1$s</string>
+    <string name="update_confirm_text">Android wants you to confirm the installation. Tap to continue.</string>
+    <string name="update_installed_title">Tidebox updated to %1$s</string>
+    <string name="update_installed_text">Tap to open the app.</string>
+    <string name="update_failed_title">The update could not be installed</string>
+    <string name="update_notification_no_notes">Tap to see the update.</string>
+    <string name="update_failed_generic">Android did not install the update.</string>
+    <string name="update_failed_storage">Not enough free space on the phone.</string>
+    <string name="update_failed_incompatible">The new version cannot be installed over this one.</string>
+    <string name="update_failed_blocked">Android blocked the installation.</string>
+    <string name="update_verify_checksum">The downloaded file is damaged (size or checksum differ). It will be downloaded again.</string>
+    <string name="update_verify_unreadable">The downloaded file is not an app Android can read.</string>
+    <string name="update_verify_package">The downloaded file is not Tidebox: refused.</string>
+    <string name="update_verify_version">The downloaded file is not the announced version: refused.</string>
+    <string name="update_verify_signature">The downloaded file is not signed with the Tidebox key: refused.</string>
+</resources>

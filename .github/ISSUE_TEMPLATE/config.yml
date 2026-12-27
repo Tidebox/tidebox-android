@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A security problem
+    url: https://github.com/tidebox/tidebox-android/security/advisories/new
+    about: Report it privately, not in an issue.
+  - name: The server or the web page
+    url: https://github.com/tidebox/tidebox/issues
+    about: Installing, updating or using Tidebox outside the Android app.
+  - name: Guides
+    url: https://tidebox.dev/docs/
+    about: How to connect a phone, reach the server from outside, and more.

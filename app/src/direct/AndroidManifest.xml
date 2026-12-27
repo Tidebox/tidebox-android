@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The updater of the `direct` build (README, "Two builds"). The `store`
+     build has none of this. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Install the APK downloaded from the paired server (PackageInstaller
+         session); on Android 12+ an app that updates itself may then skip the
+         confirmation (docs/updates.md). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+
+    <application>
+        <!-- Result of an install session: only the system's installer reaches it,
+             through the session's PendingIntent. -->
+        <receiver
+            android:name=".update.InstallStatusReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

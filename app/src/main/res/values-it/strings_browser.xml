@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Browser -->
+    <string name="browser_add">Aggiungi</string>
+    <string name="browser_more_actions">Altre azioni</string>
+    <string name="browser_clear_selection">Annulla selezione</string>
+    <string name="browser_load_more">Carica altri</string>
+    <string name="browser_view_list">Vista elenco</string>
+    <string name="browser_view_grid">Vista griglia</string>
+    <string name="browser_upload_files">Carica file</string>
+    <string name="browser_upload_folder">Carica una cartella</string>
+    <string name="browser_empty_folder">Questa cartella è vuota</string>
+    <string name="browser_empty_recent">Nessun file recente</string>
+    <string name="browser_empty_starred">Ancora nessun preferito</string>
+    <string name="browser_folder_created">Cartella \"%1$s\" creata</string>
+    <string name="browser_share_link">Condividi link</string>
+    <string name="browser_starred_done">Aggiunto ai preferiti</string>
+    <string name="browser_unstarred_done">Tolto dai preferiti</string>
+    <string name="browser_undo">Annulla</string>
+    <string name="browser_offline_added">Sarà mantenuto disponibile offline</string>
+    <string name="browser_offline_removed">Tolto da offline</string>
+    <string name="browser_move_to">Sposta in</string>
+    <string name="browser_copy_to">Copia in</string>
+    <string name="browser_copy_queued">La copia in %1$s è grande: il server la esegue in background.</string>
+    <string name="browser_copy_job_done">Copia in background in %1$s completata</string>
+    <string name="browser_copy_job_failed">La copia in background non è riuscita</string>
+    <string name="browser_sort_name">Nome</string>
+    <string name="browser_sort_newest">Più recenti</string>
+    <string name="browser_sort_oldest">Meno recenti</string>
+    <string name="browser_sort_largest">Più grandi</string>
+    <plurals name="browser_selected">
+        <item quantity="one">%1$d selezionato</item>
+        <item quantity="other">%1$d selezionati</item>
+    </plurals>
+    <plurals name="browser_trashed">
+        <item quantity="one">%1$d elemento spostato nel cestino</item>
+        <item quantity="other">%1$d elementi spostati nel cestino</item>
+    </plurals>
+    <plurals name="browser_moved">
+        <item quantity="one">%1$d elemento spostato in %2$s</item>
+        <item quantity="other">%1$d elementi spostati in %2$s</item>
+    </plurals>
+    <plurals name="browser_copied">
+        <item quantity="one">%1$d elemento copiato in %2$s</item>
+        <item quantity="other">%1$d elementi copiati in %2$s</item>
+    </plurals>
+    <plurals name="browser_renamed_count">
+        <item quantity="one">%1$d rinominato per tenere entrambi</item>
+        <item quantity="other">%1$d rinominati per tenere entrambi</item>
+    </plurals>
+    <plurals name="browser_skipped_count">
+        <item quantity="one">%1$d saltato</item>
+        <item quantity="other">%1$d saltati</item>
+    </plurals>
+
+    <!-- Conflitti -->
+    <plurals name="browser_conflict_title">
+        <item quantity="one">%1$d nome già in uso</item>
+        <item quantity="other">%1$d nomi già in uso</item>
+    </plurals>
+    <string name="browser_conflict_text_move">Nella destinazione ci sono già elementi con questi nomi. Cosa fare con gli elementi che stai spostando?</string>
+    <string name="browser_conflict_text_copy">Nella destinazione ci sono già elementi con questi nomi. Cosa fare con le copie?</string>
+    <string name="browser_conflict_apply_all">Stessa scelta per tutti</string>
+    <string name="browser_conflict_all_hint">Sostituisci vale solo per un file su un file, unisci solo per una cartella su una cartella; negli altri casi si tengono entrambi.</string>
+    <string name="browser_conflict_keep_both">Tieni entrambi</string>
+    <string name="browser_conflict_replace">Sostituisci</string>
+    <string name="browser_conflict_merge">Unisci</string>
+    <string name="browser_conflict_skip">Salta</string>
+    <string name="browser_conflict_this">Questo: %1$s</string>
+    <string name="browser_conflict_existing">Già presente: %1$s</string>
+    <string name="browser_conflict_files_in_merge">File con lo stesso nome dentro le cartelle unite</string>
+
+    <!-- Ricerca -->
+    <string name="browser_search_hint">Cerca file</string>
+    <string name="browser_clear_search">Cancella</string>
+    <string name="browser_search_start">Cerca nei tuoi file</string>
+    <string name="browser_search_start_text">Scrivi un nome o scegli un filtro.</string>
+    <string name="browser_search_none">Nessun risultato</string>
+    <string name="browser_filter_type">Tipo</string>
+    <string name="browser_filter_date">Modificato</string>
+    <string name="browser_filter_size">Dimensione</string>
+    <string name="browser_filter_any">Qualsiasi</string>
+    <string name="browser_type_folder">Cartella</string>
+    <string name="browser_type_folders">Cartelle</string>
+    <string name="browser_type_image">Immagini</string>
+    <string name="browser_type_video">Video</string>
+    <string name="browser_type_audio">Audio</string>
+    <string name="browser_type_pdf">PDF</string>
+    <string name="browser_type_document">Documenti</string>
+    <string name="browser_type_archive">Archivi</string>
+    <string name="browser_type_text">Testo</string>
+    <string name="browser_date_today">Oggi</string>
+    <string name="browser_date_week">Ultimi 7 giorni</string>
+    <string name="browser_date_month">Ultimi 30 giorni</string>
+    <string name="browser_date_year">Ultimo anno</string>
+    <string name="browser_size_small">Piccoli (meno di 1 MB)</string>
+    <string name="browser_size_medium">Medi (1–100 MB)</string>
+    <string name="browser_size_large">Grandi (100 MB–1 GB)</string>
+    <string name="browser_size_huge">Enormi (oltre 1 GB)</string>
+
+    <!-- Cestino -->
+    <string name="browser_trash_empty">Il cestino è vuoto</string>
+    <string name="browser_trashed_from">Eliminato %1$s · da %2$s</string>
+    <string name="browser_delete_forever">Elimina definitivamente</string>
+    <string name="browser_delete_forever_text">Vengono eliminati insieme a versioni e link. L\'operazione non si può annullare.</string>
+    <string name="browser_empty_trash">Svuota cestino</string>
+    <string name="browser_empty_trash_title">Svuotare il cestino?</string>
+    <string name="browser_empty_trash_text">Tutto ciò che è nel cestino viene eliminato definitivamente. L\'operazione non si può annullare.</string>
+    <string name="browser_restored_one">\"%1$s\" ripristinato in %2$s</string>
+    <plurals name="browser_restored_many">
+        <item quantity="one">%1$d elemento ripristinato</item>
+        <item quantity="other">%1$d elementi ripristinati</item>
+    </plurals>
+    <plurals name="browser_deleted_forever">
+        <item quantity="one">%1$d elemento eliminato definitivamente</item>
+        <item quantity="other">%1$d elementi eliminati definitivamente</item>
+    </plurals>
+    <plurals name="browser_delete_forever_title">
+        <item quantity="one">Eliminare definitivamente %1$d elemento?</item>
+        <item quantity="other">Eliminare definitivamente %1$d elementi?</item>
+    </plurals>
+    <plurals name="browser_trash_retention">
+        <item quantity="one">Gli elementi nel cestino vengono eliminati definitivamente dopo %1$d giorno.</item>
+        <item quantity="other">Gli elementi nel cestino vengono eliminati definitivamente dopo %1$d giorni.</item>
+    </plurals>
+
+    <!-- Dettagli -->
+    <string name="details_type">Tipo</string>
+    <string name="details_size">Dimensione</string>
+    <string name="details_location">Posizione</string>
+    <string name="details_modified">Modificato</string>
+    <string name="details_created">Caricato</string>
+    <string name="details_taken">Scattata</string>
+    <string name="details_trashed">Spostato nel cestino</string>
+    <string name="details_offline_yes">Disponibile offline su questo telefono</string>
+    <string name="details_versions">Versioni precedenti</string>
+    <string name="details_versions_error">Impossibile caricare le versioni.</string>
+    <string name="details_no_versions">Nessuna versione precedente.</string>
+    <string name="details_versions_truncated">Sono elencate solo le 200 versioni più recenti.</string>
+    <string name="details_version_n">Versione %1$d</string>
+    <string name="details_restore_version">Ripristina questa versione</string>
+    <string name="details_restore_title">Ripristinare la versione %1$d?</string>
+    <string name="details_restore_text">Diventa il contenuto attuale; quello che il file contiene ora viene tenuto come versione precedente più recente.</string>
+    <string name="details_restored">Versione %1$d ripristinata</string>
+    <plurals name="details_versions_keep">
+        <item quantity="one">Il server conserva %1$d versione precedente per file.</item>
+        <item quantity="other">Il server conserva %1$d versioni precedenti per file.</item>
+    </plurals>
+    <plurals name="details_links_count">
+        <item quantity="one">%1$d link</item>
+        <item quantity="other">%1$d link</item>
+    </plurals>
+
+    <!-- Link -->
+    <string name="details_new_link">Nuovo link</string>
+    <string name="details_edit_link">Modifica link</string>
+    <string name="details_no_links">Ancora nessun link</string>
+    <string name="details_no_links_hint">Creane uno per condividerlo con chiunque.</string>
+    <string name="details_links_trashed_title">Nel cestino</string>
+    <string name="details_links_trashed">Questo elemento è nel cestino: i suoi link non si aprono finché non viene ripristinato.</string>
+    <string name="details_no_links_at_all">Non hai ancora condiviso nulla con un link</string>
+    <string name="details_links_counts">%1$d attivi su %2$d</string>
+    <string name="details_link_permission">Chi riceve il link può</string>
+    <string name="details_perm_view">Vedere</string>
+    <string name="details_perm_download">Scaricare</string>
+    <string name="details_perm_upload">Caricare</string>
+    <string name="details_perm_view_hint">Lo vede, senza il pulsante per scaricarlo.</string>
+    <string name="details_perm_download_hint">Lo vede e può scaricarlo.</string>
+    <string name="details_perm_upload_hint">Può aggiungere file a questa cartella ma non ne vede mai il contenuto.</string>
+    <string name="details_link_password_optional">Password (facoltativa)</string>
+    <string name="details_link_new_password">Nuova password (lascia vuoto per tenerla)</string>
+    <string name="details_link_password_length">Da 4 a 255 caratteri</string>
+    <string name="details_link_remove_password">Rimuovi la password</string>
+    <string name="details_link_expiry">Scadenza</string>
+    <string name="details_link_expires_on">Fino alla fine del %1$s</string>
+    <string name="details_link_never">Mai</string>
+    <string name="details_link_no_expiry">Non scade</string>
+    <string name="details_link_expires">Scade %1$s</string>
+    <string name="details_link_expired">Scaduto</string>
+    <string name="details_link_password">Password</string>
+    <string name="details_link_trashed">Elemento nel cestino</string>
+    <string name="details_link_created">Link creato e copiato</string>
+    <string name="details_link_updated">Link aggiornato</string>
+    <string name="details_link_revoked">Link revocato</string>
+    <string name="details_revoke">Revoca</string>
+    <string name="details_revoke_title">Revocare questo link?</string>
+    <string name="details_revoke_text">Smette subito di funzionare per chiunque lo abbia.</string>
+    <plurals name="details_link_visits">
+        <item quantity="one">%1$d visita</item>
+        <item quantity="other">%1$d visite</item>
+    </plurals>
+    <plurals name="details_link_uploads">
+        <item quantity="one">%1$d file ricevuto</item>
+        <item quantity="other">%1$d file ricevuti</item>
+    </plurals>
+</resources>

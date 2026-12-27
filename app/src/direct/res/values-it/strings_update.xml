@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Aggiornamenti dell'app -->
+    <string name="channel_updates">Aggiornamenti dell\'app</string>
+    <string name="update_checked_at">Ultimo controllo: %1$s</string>
+    <string name="update_check_now">Controlla ora</string>
+    <string name="update_checking">Controllo in corso…</string>
+    <string name="update_result_never">Non ancora controllato</string>
+    <string name="update_result_current">Tidebox è aggiornata</string>
+    <string name="update_result_nothing">Il server non ha ancora una versione dell\'app</string>
+    <string name="update_result_available">È disponibile la versione %1$s</string>
+    <string name="update_result_needs_android">La versione %1$s richiede una versione di Android più recente</string>
+    <string name="update_result_unsupported">Questo server non offre aggiornamenti dell\'app</string>
+    <string name="update_result_error">Controllo non riuscito: %1$s</string>
+    <string name="update_available_title">Aggiornamento disponibile %1$s</string>
+    <string name="update_size">Dimensione del download: %1$s</string>
+    <string name="update_notes_title">Novità della versione %1$s</string>
+    <string name="update_auto_wifi">Scarica automaticamente con Wi-Fi</string>
+    <string name="update_auto_wifi_summary">Scarica una nuova versione in background quando sei in Wi-Fi e la installa mentre non usi l\'app.</string>
+    <string name="update_last_install_error">Ultimo tentativo di installazione</string>
+    <string name="update_action_update">Aggiorna</string>
+    <string name="update_action_install">Installa</string>
+    <string name="update_action_retry">Riprova</string>
+    <string name="update_action_allow">Consenti</string>
+    <string name="update_banner_later">Più tardi</string>
+    <string name="update_downloading">Download dell\'aggiornamento: %1$s di %2$s</string>
+    <string name="update_verifying">Verifica dell\'aggiornamento…</string>
+    <string name="update_installing">Installazione dell\'aggiornamento…</string>
+    <string name="update_awaiting_confirmation">Conferma l\'installazione nella finestra di Android</string>
+    <string name="update_needs_permission">Per aggiornare, consenti a Tidebox di installare app</string>
+    <string name="update_failed_banner">Aggiornamento non riuscito: %1$s</string>
+    <string name="update_permission_title">Consenti l\'installazione degli aggiornamenti</string>
+    <string name="update_permission_text">Android chiede una volta sola di consentire a Tidebox di installare app (“Installa app sconosciute”). Dopo, gli aggiornamenti si installano da soli.</string>
+    <string name="update_ready_title">Aggiornamento %1$s pronto</string>
+    <string name="update_ready_text">Tocca per installarlo.</string>
+    <string name="update_confirm_title">Conferma l\'aggiornamento alla %1$s</string>
+    <string name="update_confirm_text">Android chiede di confermare l\'installazione. Tocca per continuare.</string>
+    <string name="update_installed_title">Tidebox aggiornata alla %1$s</string>
+    <string name="update_installed_text">Tocca per aprire l\'app.</string>
+    <string name="update_failed_title">Impossibile installare l\'aggiornamento</string>
+    <string name="update_notification_no_notes">Tocca per vedere l\'aggiornamento.</string>
+    <string name="update_failed_generic">Android non ha installato l\'aggiornamento.</string>
+    <string name="update_failed_storage">Spazio libero insufficiente sul telefono.</string>
+    <string name="update_failed_incompatible">La nuova versione non si può installare sopra questa.</string>
+    <string name="update_failed_blocked">Android ha bloccato l\'installazione.</string>
+    <string name="update_verify_checksum">Il file scaricato è danneggiato (dimensione o checksum diversi). Verrà scaricato di nuovo.</string>
+    <string name="update_verify_unreadable">Il file scaricato non è un\'app leggibile da Android.</string>
+    <string name="update_verify_package">Il file scaricato non è Tidebox: rifiutato.</string>
+    <string name="update_verify_version">Il file scaricato non è la versione annunciata: rifiutato.</string>
+    <string name="update_verify_signature">Il file scaricato non è firmato con la chiave di Tidebox: rifiutato.</string>
+</resources>

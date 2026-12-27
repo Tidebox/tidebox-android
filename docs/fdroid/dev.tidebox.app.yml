@@ -1,0 +1,38 @@
+# Copy of the recipe that goes to fdroiddata as metadata/dev.tidebox.app.yml.
+# README.md in this folder says how to use it. Remove all the comments there.
+AntiFeatures:
+  TetheredNet:
+    en-US: The map of the photos loads its tiles from tile.openstreetmap.org.
+Categories:
+  - Cloud Storage & File Sync
+  - Gallery
+License: AGPL-3.0-or-later
+AuthorName: The Tidebox authors
+WebSite: https://tidebox.dev
+SourceCode: https://github.com/tidebox/tidebox-android
+IssueTracker: https://github.com/tidebox/tidebox-android/issues
+Changelog: https://github.com/tidebox/tidebox-android/blob/HEAD/CHANGELOG.md
+
+AutoName: Tidebox
+
+RepoType: git
+Repo: https://github.com/tidebox/tidebox-android.git
+Binaries: 
+  https://github.com/tidebox/tidebox-android/releases/download/v%v/tidebox-%v-store.apk
+
+Builds:
+  - versionName: 1.7.0
+    versionCode: 14
+    # PLACEHOLDER: git rev-parse 'v1.7.0^{commit}' (all 40 characters).
+    commit: REPLACE_WITH_THE_FULL_COMMIT_HASH_OF_v1.7.0
+    subdir: app
+    gradle:
+      - store
+
+AllowedAPKSigningKeys: da9e61bed50c1670b7293fe5227fe686dcd33407ccf21a3c5a0a561692e0d837
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[\d.]+$
+UpdateCheckData: version.properties|versionCode=(\d+)|.|versionName=(.+)
+CurrentVersion: 1.7.0
+CurrentVersionCode: 14

@@ -1,0 +1,5 @@
+Tidebox per Android ora è software libero, con licenza AGPL 3.0. Codice e licenze sono in Impostazioni > Informazioni.
+
+L'app ha un nuovo identificativo: per Android è un'altra app. Se hai la 1.6 o una precedente, lascia finire i caricamenti, installa questa, abbina di nuovo il telefono e disinstalla la vecchia. Il backup riconosce le foto già sul server.
+
+Con Android 17 l'app chiede il permesso di raggiungere un server sulla stessa rete Wi-Fi. Senza, Android blocca la connessione.
