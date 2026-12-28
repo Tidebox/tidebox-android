@@ -24,7 +24,7 @@ class PackageReplacedReceiver : BroadcastReceiver() {
                 if (graph.sessions.isPaired && !graph.sessions.revoked.value) {
                     graph.uploads.kick()
                     graph.offline.ensureScheduled()
-                    graph.cameraBackup.reschedule()
+                    graph.cameraBackup.reschedule(keepRun = true)
                 }
             } catch (e: Exception) {
                 Log.w("Tidebox", "Steps after an update failed", e)

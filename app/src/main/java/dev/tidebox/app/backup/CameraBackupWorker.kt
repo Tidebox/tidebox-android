@@ -187,7 +187,7 @@ class CameraBackupWorker(context: Context, params: WorkerParameters) : Coroutine
      * in scope (chosen albums, minus the photos left out by "new photos only").
      */
     private suspend fun scan(config: BackupConfig, partial: Boolean): Set<String> {
-        val all = MediaSource.scan(applicationContext, config.buckets, config.includeVideos)
+        val all = MediaSource.scan(applicationContext, if (config.allAlbums) null else config.buckets, config.includeVideos)
         val since = if (config.includeExisting) 0L else config.enabledSince
         val media = if (since > 0) all.filter { it.dateAdded >= since } else all
         stats = BackupRunStats(found = all.size, beforeStart = all.size - media.size, partialAccess = partial)
@@ -358,6 +358,14 @@ class CameraBackupWorker(context: Context, params: WorkerParameters) : Coroutine
         var lastError: Exception? = null
         items.forEachIndexed { index, item ->
             if (isStopped) return lastError
+            // An album taken off while the backup runs stops here, not at the next run.
+            val now = graph.settings.backupConfig()
+            if (!now.allAlbums && item.bucketId !in now.buckets) {
+                dao.deleteKeys(listOf(item.key))
+                stats = stats.copy(queued = stats.queued - 1, pending = (stats.pending - 1).coerceAtLeast(0))
+                status.saveStats(stats)
+                return@forEachIndexed
+            }
             status.setPhase(BackupPhase.UPLOADING, index, items.size)
             notifyProgress(R.string.backup_notification_title, index, items.size, item.name)
             val request = UploadRequest(
@@ -385,8 +393,12 @@ class CameraBackupWorker(context: Context, params: WorkerParameters) : Coroutine
                             updatedAt = System.currentTimeMillis(),
                         ),
                     )
-                    stats = stats.copy(uploaded = stats.uploaded + 1)
-                    if (stats.uploaded % 20 == 0) status.saveStats(stats)
+                    stats = stats.copy(
+                        uploaded = stats.uploaded + 1,
+                        backedUp = stats.backedUp + 1,
+                        pending = (stats.pending - 1).coerceAtLeast(0),
+                    )
+                    status.saveStats(stats)
                     break
                 } catch (e: CancellationException) {
                     throw e

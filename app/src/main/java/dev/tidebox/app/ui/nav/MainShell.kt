@@ -182,7 +182,7 @@ fun MainShell(graph: AppGraph) {
         graph.server.loadCached()
         graph.uploads.kick()
         graph.offline.ensureScheduled()
-        graph.cameraBackup.reschedule()
+        graph.cameraBackup.reschedule(keepRun = true)
         graph.updates.schedule()
     }
     // "Update available" and other updater notifications open the settings.

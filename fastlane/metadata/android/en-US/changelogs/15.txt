@@ -1,0 +1,5 @@
+Camera backup: choose or clear all albums with one tap, and see the newest photo of each one in the list. With no album chosen it uploads nothing.
+
+Opening the app while a backup that started by itself is running no longer stops it halfway. The numbers change with every photo.
+
+Fixed the note about photo access, which had an unreadable button.

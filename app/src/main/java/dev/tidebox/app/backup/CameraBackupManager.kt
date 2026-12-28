@@ -22,9 +22,13 @@ import java.util.concurrent.TimeUnit
 class CameraBackupManager(private val graph: AppGraph) {
     private val workManager get() = WorkManager.getInstance(graph.context)
 
-    /** (Re)schedules or cancels the backup work after a settings change. */
-    fun reschedule() {
-        graph.appScope.launch { apply() }
+    /**
+     * (Re)schedules or cancels the backup work after a settings change. With
+     * [keepRun] (nothing changed: the app was opened or updated) a pass that is
+     * running goes on.
+     */
+    fun reschedule(keepRun: Boolean = false) {
+        graph.appScope.launch { apply(keepRun) }
     }
 
     /**
@@ -35,10 +39,7 @@ class CameraBackupManager(private val graph: AppGraph) {
         graph.appScope.launch {
             val config = graph.settings.backupConfig()
             if (!isActive(config)) return@launch
-            val running = ALL_WORK.any { name ->
-                workManager.getWorkInfosForUniqueWorkFlow(name).first().any { it.state == WorkInfo.State.RUNNING }
-            }
-            if (running) return@launch
+            if (ALL_WORK.any { isRunning(it) }) return@launch
             val builder = OneTimeWorkRequestBuilder<CameraBackupWorker>()
                 .setInputData(workDataOf(CameraBackupWorker.KEY_MANUAL to true))
                 .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 1, TimeUnit.MINUTES)
@@ -59,7 +60,10 @@ class CameraBackupManager(private val graph: AppGraph) {
         config.enabled && config.folderId != null && config.pausedReason == null &&
             graph.sessions.isPaired && MediaSource.hasAccess(graph.context)
 
-    private suspend fun apply() {
+    private suspend fun isRunning(name: String): Boolean =
+        workManager.getWorkInfosForUniqueWorkFlow(name).first().any { it.state == WorkInfo.State.RUNNING }
+
+    private suspend fun apply(keepRun: Boolean) {
         val config = graph.settings.backupConfig()
         if (!isActive(config)) {
             cancelAll()
@@ -70,6 +74,8 @@ class CameraBackupManager(private val graph: AppGraph) {
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 5, TimeUnit.MINUTES)
             .build()
         workManager.enqueueUniquePeriodicWork(PERIODIC_WORK, ExistingPeriodicWorkPolicy.UPDATE, periodic)
+        // Replacing a trigger run would cancel it halfway; it arms the next trigger itself when it ends.
+        if (keepRun && isRunning(TRIGGER_WORK)) return
         armTrigger(config)
     }
 

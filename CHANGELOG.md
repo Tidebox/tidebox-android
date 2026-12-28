@@ -4,6 +4,26 @@ Every version has a section `## <versionName>` with the notes in Italian
 (`### it`) and in English (`### en`). `scripts/release.sh` publishes them with
 the APK, and the app shows them when it offers the update.
 
+## 1.7.1
+
+### it
+- Backup della fotocamera: "Tutti gli album" si sceglie e si toglie con un tocco, e vale anche per gli album che arriveranno. Sotto c'è l'elenco, con la foto più recente di ogni album e quante ne contiene. La scelta che avevi fatto resta.
+- Se non è scelto nessun album il backup non carica niente, e lo dice. Prima, tolto l'ultimo album, li caricava tutti.
+- Un album tolto mentre il backup è in corso si ferma subito, invece che al backup successivo.
+- Aprire l'app, o scegliere gli album, mentre il backup partito da solo è in corso non lo interrompe più. Prima si fermava a metà e il resto aspettava fino a un'ora.
+- L'avviso "Tidebox può vedere solo le foto che hai selezionato" si legge bene: un pulsante finiva schiacciato in una colonna di lettere.
+- Durante il backup i numeri delle foto caricate e in attesa si aggiornano a ogni foto.
+- Dare il permesso di leggere le foto solo per vedere gli album non accende più il backup.
+
+### en
+- Camera backup: "All albums" is one tap to choose and one to clear, and it covers albums added later too. Below it is the list, with the newest photo of each album and how many it has. The choice you had made stays.
+- With no album chosen the backup uploads nothing, and says so. Before, taking off the last album uploaded them all.
+- An album taken off while the backup is running stops at once, instead of at the next backup.
+- Opening the app, or choosing the albums, while a backup that started by itself is running no longer stops it. Before, it stopped halfway and the rest waited up to an hour.
+- The note "Tidebox may see only the photos you selected" can be read properly: one button was squeezed into a column of letters.
+- During a backup the numbers of uploaded and waiting photos change with every photo.
+- Giving access to the photos just to see the albums no longer turns the backup on.
+
 ## 1.7.0
 
 ### it

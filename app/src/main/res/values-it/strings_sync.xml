@@ -30,7 +30,7 @@
     <string name="backup_permission_missing">L\'accesso alle foto è stato tolto. Concedilo di nuovo per continuare il backup.</string>
     <string name="backup_grant">Concedi l\'accesso</string>
     <string name="backup_partial_access">Tidebox può vedere solo le foto che hai selezionato (“Seleziona foto”): il backup carica solo quelle, non il resto della galleria. Consenti l\'accesso a tutte le foto per salvare tutto.</string>
-    <string name="backup_allow_all">Consenti l\'accesso a tutte le foto</string>
+    <string name="backup_allow_all">Consenti tutte le foto</string>
     <string name="backup_paused_trashed">La cartella del backup è nel cestino sul server, quindi il backup è in pausa. Ripristinala o scegli un\'altra cartella.</string>
     <string name="backup_paused_missing">La cartella del backup non esiste più sul server, quindi il backup è in pausa. Scegli un\'altra cartella.</string>
     <string name="backup_paused_notification_title">Backup della fotocamera in pausa</string>
@@ -46,8 +46,12 @@
     <string name="backup_root_not_allowed">Scegli una cartella: il backup non può andare direttamente in I miei file.</string>
     <string name="backup_section_albums">Album</string>
     <string name="backup_albums_need_permission">Concedi l\'accesso alle foto per scegliere gli album.</string>
-    <string name="backup_albums_all">Nessun album selezionato: si fa il backup di tutti gli album.</string>
-    <string name="backup_albums_some">Si fa il backup solo degli album selezionati.</string>
+    <string name="backup_albums_all">Tutti gli album</string>
+    <string name="backup_albums_all_hint">Anche quelli che si aggiungeranno</string>
+    <string name="backup_albums_some">%1$d di %2$d scelti. Quelli nuovi non sono inclusi.</string>
+    <string name="backup_albums_none">Nessun album scelto: il backup non carica niente.</string>
+    <string name="backup_albums_choose">Scegli gli album</string>
+    <string name="backup_albums_hide">Nascondi gli album</string>
     <string name="backup_section_options">Opzioni</string>
     <string name="backup_charging_only">Solo in carica</string>
     <string name="backup_include_videos">Includi i video</string>

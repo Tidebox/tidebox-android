@@ -20,7 +20,9 @@ data class BackupConfig(
     val enabled: Boolean = false,
     val folderId: String? = null,
     val folderPath: String? = null,
-    /** MediaStore bucket ids to back up; empty = every album. */
+    /** Every album, the ones added later too; otherwise only [buckets]. */
+    val allAlbums: Boolean = true,
+    /** MediaStore bucket ids chosen by hand (may be none: then nothing is backed up). */
     val buckets: Set<String> = emptySet(),
     val wifiOnly: Boolean = true,
     val chargingOnly: Boolean = false,
@@ -77,12 +79,17 @@ class AppSettings(context: Context) {
     suspend fun setLastOfflineSync(v: Long) = store.edit { it[LAST_OFFLINE_SYNC] = v }
 
     // ---- camera backup ----
-    val backup: Flow<BackupConfig> = store.data.map { p ->
-        BackupConfig(
+    val backup: Flow<BackupConfig> = store.data.map { readBackup(it) }
+
+    private fun readBackup(p: Preferences): BackupConfig {
+        val buckets = p[B_BUCKETS] ?: emptySet()
+        return BackupConfig(
             enabled = p[B_ENABLED] ?: false,
             folderId = p[B_FOLDER_ID],
             folderPath = p[B_FOLDER_PATH],
-            buckets = p[B_BUCKETS] ?: emptySet(),
+            // Up to 1.7.0 no chosen album meant all of them.
+            allAlbums = p[B_ALL_ALBUMS] ?: buckets.isEmpty(),
+            buckets = buckets,
             wifiOnly = p[B_WIFI] ?: true,
             chargingOnly = p[B_CHARGING] ?: false,
             includeVideos = p[B_VIDEOS] ?: true,
@@ -98,24 +105,11 @@ class AppSettings(context: Context) {
 
     suspend fun updateBackup(transform: (BackupConfig) -> BackupConfig) {
         store.edit { p ->
-            val cur = BackupConfig(
-                enabled = p[B_ENABLED] ?: false,
-                folderId = p[B_FOLDER_ID],
-                folderPath = p[B_FOLDER_PATH],
-                buckets = p[B_BUCKETS] ?: emptySet(),
-                wifiOnly = p[B_WIFI] ?: true,
-                chargingOnly = p[B_CHARGING] ?: false,
-                includeVideos = p[B_VIDEOS] ?: true,
-                subfolders = p[B_SUBFOLDERS] ?: "year_month",
-                onConflict = p[B_CONFLICT] ?: "keep_both",
-                includeExisting = p[B_EXISTING] ?: true,
-                enabledSince = p[B_SINCE] ?: 0L,
-                pausedReason = p[B_PAUSED],
-            )
-            val n = transform(cur)
+            val n = transform(readBackup(p))
             p[B_ENABLED] = n.enabled
             if (n.folderId == null) p.remove(B_FOLDER_ID) else p[B_FOLDER_ID] = n.folderId
             if (n.folderPath == null) p.remove(B_FOLDER_PATH) else p[B_FOLDER_PATH] = n.folderPath
+            p[B_ALL_ALBUMS] = n.allAlbums
             p[B_BUCKETS] = n.buckets
             p[B_WIFI] = n.wifiOnly
             p[B_CHARGING] = n.chargingOnly
@@ -149,6 +143,7 @@ class AppSettings(context: Context) {
         val B_ENABLED = booleanPreferencesKey("backup_enabled")
         val B_FOLDER_ID = stringPreferencesKey("backup_folder_id")
         val B_FOLDER_PATH = stringPreferencesKey("backup_folder_path")
+        val B_ALL_ALBUMS = booleanPreferencesKey("backup_all_albums")
         val B_BUCKETS = stringSetPreferencesKey("backup_buckets")
         val B_WIFI = booleanPreferencesKey("backup_wifi_only")
         val B_CHARGING = booleanPreferencesKey("backup_charging_only")

@@ -4,9 +4,11 @@ import android.Manifest
 import android.content.ContentUris
 import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
+import android.util.Size
 import androidx.core.content.ContextCompat
 import dev.tidebox.app.upload.MediaLocation
 import kotlinx.coroutines.Dispatchers
@@ -29,8 +31,8 @@ data class MediaEntry(
     val dateAdded: Long,
 )
 
-/** An album (MediaStore bucket) with its number of items. */
-data class MediaBucket(val id: String, val name: String, val count: Int)
+/** An album (MediaStore bucket) with its number of items and its newest one as [cover]. */
+data class MediaBucket(val id: String, val name: String, val count: Int, val cover: Uri?)
 
 /** Media access state of the app. */
 enum class MediaAccess { NONE, PARTIAL, FULL }
@@ -78,37 +80,49 @@ object MediaSource {
 
     /** Albums with photos (and videos), sorted by name. */
     suspend fun buckets(context: Context, includeVideos: Boolean = true): List<MediaBucket> = withContext(Dispatchers.IO) {
-        val counts = linkedMapOf<String, Pair<String, Int>>()
+        val albums = linkedMapOf<String, MediaBucket>()
         for ((_, collection) in collections(includeVideos)) {
-            val projection = arrayOf(MediaStore.MediaColumns.BUCKET_ID, MediaStore.MediaColumns.BUCKET_DISPLAY_NAME)
+            val projection = arrayOf(
+                MediaStore.MediaColumns._ID,
+                MediaStore.MediaColumns.BUCKET_ID,
+                MediaStore.MediaColumns.BUCKET_DISPLAY_NAME,
+            )
             runCatching {
-                context.contentResolver.query(collection, projection, null, null, null)?.use { c ->
+                context.contentResolver.query(collection, projection, null, null, "${MediaStore.MediaColumns.DATE_ADDED} DESC")?.use { c ->
+                    val itemCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
                     val idCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.BUCKET_ID)
                     val nameCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.BUCKET_DISPLAY_NAME)
                     while (c.moveToNext()) {
                         val id = c.getString(idCol) ?: continue
                         val name = c.getString(nameCol) ?: id
-                        val prev = counts[id]
-                        counts[id] = name to ((prev?.second ?: 0) + 1)
+                        val prev = albums[id]
+                        albums[id] = prev?.copy(count = prev.count + 1)
+                            ?: MediaBucket(id, name, 1, ContentUris.withAppendedId(collection, c.getLong(itemCol)))
                     }
                 }
             }
         }
-        counts.map { (id, v) -> MediaBucket(id, v.first, v.second) }.sortedBy { it.name.lowercase() }
+        albums.values.sortedBy { it.name.lowercase() }
+    }
+
+    /** A small picture of [uri] (photo or video), null when Android cannot make one. */
+    suspend fun thumbnail(context: Context, uri: Uri, px: Int): Bitmap? = withContext(Dispatchers.IO) {
+        runCatching { context.contentResolver.loadThumbnail(uri, Size(px, px), null) }.getOrNull()
     }
 
     /**
-     * Every photo (and video) of [buckets] (all albums when empty) that the
+     * Every photo (and video) of [buckets] (all albums when null) that the
      * app can see: with partial access ("selected photos only") that is just
      * the items the user picked. The caller applies the "new photos only"
      * cut-off, so it can tell how many items it left out.
      */
     suspend fun scan(
         context: Context,
-        buckets: Set<String>,
+        buckets: Set<String>?,
         includeVideos: Boolean,
     ): List<MediaEntry> = withContext(Dispatchers.IO) {
         val result = mutableListOf<MediaEntry>()
+        if (buckets != null && buckets.isEmpty()) return@withContext result
         for ((kind, collection) in collections(includeVideos)) {
             val projection = arrayOf(
                 MediaStore.MediaColumns._ID,
@@ -122,7 +136,7 @@ object MediaSource {
             )
             val where = StringBuilder("${MediaStore.MediaColumns.SIZE} > 0 AND ${MediaStore.MediaColumns.IS_PENDING} = 0")
             val args = mutableListOf<String>()
-            if (buckets.isNotEmpty()) {
+            if (buckets != null) {
                 where.append(" AND ${MediaStore.MediaColumns.BUCKET_ID} IN (${buckets.joinToString(",") { "?" }})")
                 args += buckets
             }

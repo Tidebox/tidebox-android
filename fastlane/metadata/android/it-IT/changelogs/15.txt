@@ -1,0 +1,5 @@
+Backup della fotocamera: tutti gli album si scelgono o si tolgono con un tocco, e l'elenco mostra la foto più recente di ognuno. Senza album scelti non carica niente.
+
+Aprire l'app mentre il backup partito da solo è in corso non lo ferma più a metà. I numeri si aggiornano a ogni foto.
+
+Corretto l'avviso sul permesso delle foto, che aveva un pulsante illeggibile.

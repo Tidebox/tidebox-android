@@ -6,14 +6,20 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -21,6 +27,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -28,10 +35,13 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.BatteryChargingFull
 import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.CloudDone
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.CloudSync
 import androidx.compose.material.icons.outlined.CreateNewFolder
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.FileCopy
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.FolderOpen
@@ -58,23 +68,32 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -105,6 +124,7 @@ import dev.tidebox.app.ui.common.RequireFeature
 import dev.tidebox.app.ui.design.CollapsingTopBar
 import dev.tidebox.app.ui.design.GroupRow
 import dev.tidebox.app.ui.design.ListGroup
+import dev.tidebox.app.ui.design.RowIcon
 import dev.tidebox.app.ui.design.rememberCollapsingBar
 import dev.tidebox.app.ui.design.SwitchRow
 import dev.tidebox.app.ui.nav.AppNavigator
@@ -161,15 +181,20 @@ private fun BackupContent(nav: AppNavigator) {
         }
     }.collectAsState(initial = false)
 
+    // Counts the returns to this screen: the photos the app may see can change meanwhile.
+    var visits by remember { mutableIntStateOf(0) }
     var access by remember { mutableStateOf(MediaSource.access(context)) }
     var backgroundAllowed by remember { mutableStateOf(BackgroundRun.unrestricted(context)) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         access = MediaSource.access(context)
         backgroundAllowed = BackgroundRun.unrestricted(context)
+        visits++
     }
     var buckets by remember { mutableStateOf<List<MediaBucket>?>(null) }
     var showPicker by remember { mutableStateOf(false) }
     var enableAfterFolder by remember { mutableStateOf(false) }
+    // Access can also be granted just to see the albums: that must not turn the backup on.
+    var enableAfterPermission by rememberSaveable { mutableStateOf(false) }
     var askFolder by remember { mutableStateOf(false) }
     var confirmExisting by remember { mutableStateOf(false) }
     var askScope by remember { mutableStateOf(false) }
@@ -216,9 +241,11 @@ private fun BackupContent(nav: AppNavigator) {
 
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         access = MediaSource.access(context)
+        val enableNow = enableAfterPermission
+        enableAfterPermission = false
         if (access == MediaAccess.NONE) {
             nav.showMessage(contextRes.getString(R.string.backup_permission_denied), long = true)
-        } else if (!config.enabled) {
+        } else if (enableNow && !config.enabled) {
             if (config.folderId == null) {
                 enableAfterFolder = true
                 askFolder = true
@@ -230,7 +257,10 @@ private fun BackupContent(nav: AppNavigator) {
 
     fun startEnable() {
         when {
-            access == MediaAccess.NONE -> permissionLauncher.launch(MediaSource.permissionsToRequest())
+            access == MediaAccess.NONE -> {
+                enableAfterPermission = true
+                permissionLauncher.launch(MediaSource.permissionsToRequest())
+            }
             config.folderId == null -> {
                 enableAfterFolder = true
                 askFolder = true
@@ -250,7 +280,7 @@ private fun BackupContent(nav: AppNavigator) {
         }
     }
 
-    LaunchedEffect(access, config.includeVideos) {
+    LaunchedEffect(access, config.includeVideos, visits) {
         buckets = if (access != MediaAccess.NONE) MediaSource.buckets(context, config.includeVideos) else null
     }
 
@@ -333,7 +363,8 @@ private fun BackupContent(nav: AppNavigator) {
             present = present,
             pending = pending,
             failed = failed,
-            canRun = config.enabled && config.folderId != null && config.pausedReason == null && access != MediaAccess.NONE,
+            canRun = config.enabled && config.folderId != null && config.pausedReason == null && access != MediaAccess.NONE &&
+                (config.allAlbums || config.buckets.isNotEmpty()),
             onRun = {
                 if (busy) {
                     nav.showMessage(contextRes.getString(R.string.backup_already_running))
@@ -377,44 +408,14 @@ private fun BackupContent(nav: AppNavigator) {
         }
 
         // ---- Albums ----
-        val list = buckets
-        ListGroup(
-            stringResource(R.string.backup_section_albums),
-            footer = if (list == null) null else {
-                stringResource(if (config.buckets.isEmpty()) R.string.backup_albums_all else R.string.backup_albums_some)
-            },
-        ) {
-            if (list == null) {
-                GroupRow(
-                    title = stringResource(R.string.backup_grant),
-                    subtitle = stringResource(R.string.backup_albums_need_permission),
-                    icon = Icons.Outlined.PhotoLibrary,
-                    trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
-                    onClick = { permissionLauncher.launch(MediaSource.permissionsToRequest()) },
-                )
-            } else {
-                list.forEach { bucket ->
-                    val checked = bucket.id in config.buckets
-                    GroupRow(
-                        title = bucket.name,
-                        icon = Icons.Outlined.PhotoAlbum,
-                        trailing = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    bucket.count.toString(),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.padding(start = 8.dp))
-                            }
-                        },
-                        modifier = Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = { on ->
-                            save { c -> c.copy(buckets = if (on) c.buckets + bucket.id else c.buckets - bucket.id) }
-                        }),
-                    )
-                }
-            }
-        }
+        AlbumsGroup(
+            albums = buckets,
+            config = config,
+            onGrant = { permissionLauncher.launch(MediaSource.permissionsToRequest()) },
+            // Only stored: the server does not keep the albums, and a running backup reads
+            // them before every photo (scheduling it again would stop it halfway).
+            onChange = { transform -> scope.launch { graph.settings.updateBackup(transform) } },
+        )
 
         // ---- Options ----
         ListGroup(stringResource(R.string.backup_section_options)) {
@@ -583,7 +584,12 @@ private fun BackupContent(nav: AppNavigator) {
                         )
                     }
                     if (remote.enabled) {
-                        if (access == MediaAccess.NONE) permissionLauncher.launch(MediaSource.permissionsToRequest()) else enable()
+                        if (access == MediaAccess.NONE) {
+                            enableAfterPermission = true
+                            permissionLauncher.launch(MediaSource.permissionsToRequest())
+                        } else {
+                            enable()
+                        }
                     }
                 }) { Text(stringResource(R.string.backup_restore_yes)) }
             },
@@ -632,6 +638,102 @@ private fun RadioRow(title: String, subtitle: String?, icon: ImageVector, select
     )
 }
 
+/**
+ * Which albums are backed up: all of them with one tap (the ones added later
+ * too), or the ones ticked in the list, which opens on request.
+ */
+@Composable
+private fun AlbumsGroup(
+    albums: List<MediaBucket>?,
+    config: BackupConfig,
+    onGrant: () -> Unit,
+    onChange: ((BackupConfig) -> BackupConfig) -> Unit,
+) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    ListGroup(stringResource(R.string.backup_section_albums)) {
+        if (albums == null) {
+            GroupRow(
+                title = stringResource(R.string.backup_grant),
+                subtitle = stringResource(R.string.backup_albums_need_permission),
+                icon = Icons.Outlined.PhotoLibrary,
+                trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
+                onClick = onGrant,
+            )
+            return@ListGroup
+        }
+        val chosen = albums.count { config.allAlbums || it.id in config.buckets }
+        val all = when {
+            config.allAlbums -> ToggleableState.On
+            chosen > 0 -> ToggleableState.Indeterminate
+            else -> ToggleableState.Off
+        }
+        GroupRow(
+            title = stringResource(R.string.backup_albums_all),
+            subtitle = when (all) {
+                ToggleableState.On -> stringResource(R.string.backup_albums_all_hint)
+                ToggleableState.Indeterminate -> stringResource(R.string.backup_albums_some, chosen, albums.size)
+                ToggleableState.Off -> stringResource(R.string.backup_albums_none)
+            },
+            subtitleColor = if (all == ToggleableState.Off) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            icon = Icons.Outlined.PhotoLibrary,
+            trailing = { TriStateCheckbox(state = all, onClick = null) },
+            modifier = Modifier.triStateToggleable(state = all, role = Role.Checkbox) {
+                val on = all != ToggleableState.On
+                // Nothing ticked: show what there is to choose from.
+                if (!on) open = true
+                onChange { it.copy(allAlbums = on, buckets = emptySet()) }
+            },
+        )
+        GroupRow(
+            title = stringResource(if (open) R.string.backup_albums_hide else R.string.backup_albums_choose),
+            icon = Icons.Outlined.Checklist,
+            trailing = { Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null) },
+            onClick = { open = !open },
+        )
+        AnimatedVisibility(open) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                albums.forEach { album ->
+                    val checked = config.allAlbums || album.id in config.buckets
+                    GroupRow(
+                        title = album.name,
+                        leading = { AlbumCover(album) },
+                        trailing = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    album.count.toString(),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.padding(start = 8.dp))
+                            }
+                        },
+                        modifier = Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = { on ->
+                            onChange { c ->
+                                // Taking one off "all" leaves the others ticked.
+                                val now = if (c.allAlbums) albums.mapTo(HashSet()) { it.id } else c.buckets
+                                c.copy(allAlbums = false, buckets = if (on) now + album.id else now - album.id)
+                            }
+                        }),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** The newest photo of an album, to recognise it at a glance. */
+@Composable
+private fun AlbumCover(album: MediaBucket) {
+    val context = LocalContext.current
+    val px = with(LocalDensity.current) { 40.dp.roundToPx() }
+    val picture by produceState<ImageBitmap?>(null, album.cover) {
+        value = album.cover?.let { MediaSource.thumbnail(context, it, px) }?.asImageBitmap()
+    }
+    picture?.let {
+        Image(it, null, Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)), contentScale = ContentScale.Crop)
+    } ?: RowIcon(Icons.Outlined.PhotoAlbum)
+}
+
 /** A rounded note above the settings (a missing permission, a paused backup). */
 @Composable
 private fun NoteCard(
@@ -657,7 +759,8 @@ private fun NoteCard(
         Icon(Icons.Outlined.Info, null, tint = content)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(text, style = MaterialTheme.typography.bodyMedium, color = content)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Two long labels do not fit on one line: the second one goes below.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                 Button(onClick = onAction) { Text(action) }
                 if (secondAction != null) TextButton(onClick = onSecondAction) { Text(secondAction, color = content) }
             }
@@ -732,11 +835,13 @@ private fun StatusCard(
             if (error != null) {
                 Text(error, style = MaterialTheme.typography.bodyMedium, color = scheme.error)
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                StatTile(uploaded, stringResource(R.string.backup_count_uploaded), Modifier.weight(1f))
-                StatTile(present, stringResource(R.string.backup_count_present), Modifier.weight(1f))
-                StatTile(pending, stringResource(R.string.backup_count_pending), Modifier.weight(1f))
-                if (failed > 0) StatTile(failed, stringResource(R.string.backup_count_failed), Modifier.weight(1f), error = true)
+            // As tall as the tallest one: a label can take two lines.
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val tile = Modifier.weight(1f).fillMaxHeight()
+                StatTile(uploaded, stringResource(R.string.backup_count_uploaded), tile)
+                StatTile(present, stringResource(R.string.backup_count_present), tile)
+                StatTile(pending, stringResource(R.string.backup_count_pending), tile)
+                if (failed > 0) StatTile(failed, stringResource(R.string.backup_count_failed), tile, error = true)
             }
             FilledTonalButton(
                 enabled = canRun,

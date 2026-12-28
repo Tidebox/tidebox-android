@@ -29,7 +29,7 @@
     <string name="backup_permission_missing">Access to photos was removed. Grant it again to keep backing up.</string>
     <string name="backup_grant">Grant access</string>
     <string name="backup_partial_access">Tidebox may see only the photos you selected (“Select photos”): the backup uploads just those, not the rest of the gallery. Allow access to all photos to back up everything.</string>
-    <string name="backup_allow_all">Allow access to all photos</string>
+    <string name="backup_allow_all">Allow all photos</string>
     <string name="backup_paused_trashed">The backup folder is in the trash on the server, so the backup is paused. Restore it or choose another folder.</string>
     <string name="backup_paused_missing">The backup folder no longer exists on the server, so the backup is paused. Choose another folder.</string>
     <string name="backup_paused_notification_title">Camera backup paused</string>
@@ -45,8 +45,12 @@
     <string name="backup_root_not_allowed">Choose a folder: the backup cannot go straight into My files.</string>
     <string name="backup_section_albums">Albums</string>
     <string name="backup_albums_need_permission">Grant access to photos to choose albums.</string>
-    <string name="backup_albums_all">No album selected: every album is backed up.</string>
-    <string name="backup_albums_some">Only the selected albums are backed up.</string>
+    <string name="backup_albums_all">All albums</string>
+    <string name="backup_albums_all_hint">The ones added later too</string>
+    <string name="backup_albums_some">%1$d of %2$d chosen. New ones are not included.</string>
+    <string name="backup_albums_none">No album chosen: the backup uploads nothing.</string>
+    <string name="backup_albums_choose">Choose the albums</string>
+    <string name="backup_albums_hide">Hide the albums</string>
     <string name="backup_section_options">Options</string>
     <string name="backup_charging_only">Only while charging</string>
     <string name="backup_include_videos">Include videos</string>
